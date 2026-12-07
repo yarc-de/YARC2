@@ -6,6 +6,10 @@
 
 This repository contains everything needed to build one: schematic and PCB, manufacturing data, printable enclosure and firmware.
 
+**Website:** [www.yarc.de](https://www.yarc.de/en/) · [The box](https://www.yarc.de/en/box/) · [The app](https://www.yarc.de/en/app/)
+
+**YARC app:** free on the [App Store](https://apps.apple.com/app/id6836803064) for iPhone and iPad. The Android version on Google Play is coming soon.
+
 ![YARC box](docs/fotos/box-1-schraeg-vorn.jpg)
 
 | | | |
@@ -69,7 +73,7 @@ For a new board, flash the [test app](firmware/yarc_testapp/README.md) first; it
 
 ## Write your own app
 
-The box is controlled via Bluetooth Low Energy. The protocol is fully documented in [`docs/BLE-Protokoll.md`](docs/BLE-Protokoll.md) (German), so you can write your own app or tool.
+The box is controlled via Bluetooth Low Energy, normally with the [YARC app](https://www.yarc.de/en/app/). The protocol is fully documented in [`docs/BLE-Protokoll.md`](docs/BLE-Protokoll.md) (German), so you can write your own app or tool.
 
 ## Tools
 

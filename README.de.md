@@ -6,6 +6,10 @@
 
 Dieses Repository enthält alles für den Nachbau: Schaltung und Platine, Fertigungsdaten, Gehäuse zum Drucken und Firmware.
 
+**Website:** [www.yarc.de](https://www.yarc.de) · [Die Box](https://www.yarc.de/box/) · [Die App](https://www.yarc.de/app/)
+
+**App YARC:** kostenlos im [App Store](https://apps.apple.com/app/id6836803064) für iPhone und iPad. Die Android-Version bei Google Play folgt.
+
 ![YARC-Box](docs/fotos/box-1-schraeg-vorn.jpg)
 
 | | | |
@@ -67,7 +71,7 @@ Für eine neue Platine zuerst die [Test-App](firmware/yarc_testapp/README.md) au
 
 ## Eigene App
 
-Die Box wird über Bluetooth Low Energy gesteuert. Das Protokoll ist vollständig beschrieben: [`docs/BLE-Protokoll.md`](docs/BLE-Protokoll.md). Damit lässt sich eine eigene App oder ein eigenes Werkzeug schreiben.
+Die Box wird über Bluetooth Low Energy gesteuert, im Alltag mit der App [YARC](https://www.yarc.de/app/). Das Protokoll ist vollständig beschrieben: [`docs/BLE-Protokoll.md`](docs/BLE-Protokoll.md). Damit lässt sich eine eigene App oder ein eigenes Werkzeug schreiben.
 
 ## Werkzeuge
 

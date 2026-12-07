@@ -1,0 +1,63 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# @file    sdkconfig.defaults
+# @brief   Grundeinstellungen der YARC-Box-Firmware. Die erzeugte `sdkconfig`
+#          wird nicht eingecheckt.
+# @layer   Build
+# @license MIT, © 2026 yarc.de
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Platine: ESP32-S3-WROOM-1-N16R8 (16 MB Flash, 8 MB Octal-PSRAM)
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+
+# Eigene Partitionstabelle (Firmware-Konzept 7.1)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# PSRAM (Octal). Speichertest aus: Der Start muss schnell genug für die
+# Selbsthaltung sein (C16 hält ohne JP3 nur ca. 1,2 s).
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_MEMTEST=n
+
+# Konsole über den nativen USB-Port (USB-Serial/JTAG an IO19/IO20)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# Brownout-Detektor bleibt aktiv (Bootloader-Hook wertet den Reset-Grund aus)
+CONFIG_ESP_BROWNOUT_DET=y
+
+# Absturzdaten in die Partition `coredump` (später per App auslesbar)
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+
+CONFIG_FREERTOS_HZ=1000
+
+# C++: keine Exceptions, kein RTTI (kleiner, Fehler über Rückgabewerte)
+CONFIG_COMPILER_CXX_EXCEPTIONS=n
+CONFIG_COMPILER_CXX_RTTI=n
+
+# Ablauf-Task (app_main): Spieltexte und Bildschirme brauchen mehr als die 3,5 KB Standard
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# Schreiben in „gefährliche“ Flash-Bereiche: Fehler zurückgeben statt abort().
+# Ein Fehlalarm darf die Box nicht in eine Absturzschleife bringen (29.11.2026).
+CONFIG_SPI_FLASH_DANGEROUS_WRITE_FAILS=y
+
+# Stacküberlauf sofort melden (Watchpoint am Stackende) statt Speicher still zu überschreiben
+CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK=y
+
+# Bluetooth LE mit NimBLE (Schritt 5, BLE-Protokoll.md)
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=n
+# Nur Peripheral: die Box wird gefunden, sucht selbst nicht
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=y
+CONFIG_BT_NIMBLE_ROLE_BROADCASTER=y
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+# Kopplungen im NVS speichern (Besitzer bleibt über das Ausschalten)
+CONFIG_BT_NIMBLE_NVS_PERSIST=y
+CONFIG_BT_NIMBLE_SM_SC=y
+CONFIG_BT_NIMBLE_MAX_BONDS=3
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=247

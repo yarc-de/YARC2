@@ -1,0 +1,146 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "d29ce7da-48e2-4301-8ae2-371c908ce43b")
+	(paper "A4")
+	(title_block
+		(title "YARC 2.0 - Hauptplatine")
+		(date "2026-12-05")
+		(rev "2")
+		(comment 1 "Variante V2: ESP32-S3 auf der Platine, GPS extern")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30.48 40.64)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4737cb1a-0ad1-4b25-bb7c-23420306ce8f")
+		(property "Sheetname" "Stromversorgung"
+			(at 30.48 39.9284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30.48 66.6246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "yarc-board"
+				(path "/d29ce7da-48e2-4301-8ae2-371c908ce43b"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 111.76 40.64)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4b69c206-667e-4af1-8420-9553d7fe47fd")
+		(property "Sheetname" "MCU"
+			(at 111.76 39.9284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 111.76 66.6246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "yarc-board"
+				(path "/d29ce7da-48e2-4301-8ae2-371c908ce43b"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 193.04 40.64)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d97250c1-2207-4bea-b1bc-a87c4f70fb7f")
+		(property "Sheetname" "Peripherie"
+			(at 193.04 39.9284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "periph.kicad_sch"
+			(at 193.04 66.6246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "yarc-board"
+				(path "/d29ce7da-48e2-4301-8ae2-371c908ce43b"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,901 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YARC Architektur</title>
+<style>:root{--bg:#fff;--fg:#1a1a1a;--code:#f4f4f4;--line:#ccc}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,sans-serif;max-width:1100px;margin:0 auto;padding:16px}pre{background:var(--code);padding:10px;overflow-x:auto;font-size:12px}code{background:var(--code);padding:0 3px}.mermaid{margin:16px 0;overflow-x:auto}p{margin:4px 0}table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script></head><body>
+<h1>YARC 2.0 – Software-Architektur der Box-Firmware</h1>
+<p>Stand: 29.11.2026 – <b>freigegeben</b>, Umsetzung läuft (siehe Abschnitt 5). Code: <code>firmware/yarc_box</code>.</p>
+<p>Grundlage: <a href="Firmware-Konzept.md">Firmware-Konzept</a>. Die Diagramme sind in Mermaid geschrieben (GitHub und VS Code zeigen sie direkt an).</p>
+<h2>1. Schichten</h2>
+<pre>┌──────────────────────────────────────────────────────────────┐
+│ app        BoxController (Ablauf/Zustände), Screens          │
+├──────────────────────────────────────────────────────────────┤
+│ services   LockController, PowerManager, Storage, ActivityLog│
+│            BleService, CommandHandler, OtaUpdater, Simulator │
+├──────────────────────────────────────────────────────────────┤
+│ core       GameEngine, Adventure, GameState, GameTexts,      │
+│ (rein C++, DistanceFormat, TimeFormat, GeoMath, TextCatalog, │
+│ Mac-Tests) RescueCodeInput, AdventureCodec                   │
+├──────────────────────────────────────────────────────────────┤
+│ hal        Display, Servo, Buzzer, LedRing, MainButton,      │
+│            BootButton, Gps, PowerHw                          │
+├──────────────────────────────────────────────────────────────┤
+│ drivers    C-Treiber aus der Test-App (sh1106, Font, NMEA)   │
+│            ESP-IDF, NimBLE, LittleFS, NVS                    │
+└──────────────────────────────────────────────────────────────┘</pre>
+<p>Regeln:</p>
+<ul><li><b>core</b> kennt kein ESP-IDF. Damit läuft die Spiellogik in Unit-Tests auf dem Mac.</li><li>Höhere Schichten nutzen nur tiefere, nie umgekehrt. Meldungen nach oben laufen über <b>Events</b>.</li><li><b>Ein Ablauf-Task</b> (BoxController) entscheidet alles. GPS-Empfang und BLE laufen in eigenen Tasks und schicken Events in seine Queue. Damit gibt es keine konkurrierenden Zugriffe auf Display, Servo oder Spielstand.</li></ul>
+<h2>2. Klassendiagramm</h2>
+<h3>2.1 Überblick (Beziehungen)</h3>
+<div class="mermaid">classDiagram
+    direction TB
+    class BoxController
+    class Screens
+    class EventQueue
+    class GameEngine
+    class Adventure
+    class GameState
+    class LockController
+    class PowerManager
+    class Storage
+    class ActivityLog
+    class BleService
+    class CommandHandler
+    class OtaUpdater
+    class Simulator
+    class Display
+    class Servo
+    class Buzzer
+    class LedRing
+    class MainButton
+    class BootButton
+    class Gps
+    class PowerHw
+
+    BoxController --&gt; EventQueue : liest
+    BoxController --&gt; Screens
+    BoxController --&gt; GameEngine
+    BoxController --&gt; LockController
+    BoxController --&gt; PowerManager
+    BoxController --&gt; Storage
+    BoxController --&gt; ActivityLog
+    BoxController --&gt; BleService
+    BoxController --&gt; Simulator
+    BoxController --&gt; Buzzer
+    BoxController --&gt; LedRing
+    BoxController --&gt; Gps
+    GameEngine --&gt; Adventure
+    GameEngine --&gt; GameState
+    Screens --&gt; Display
+    LockController --&gt; Servo
+    LockController --&gt; PowerHw
+    PowerManager --&gt; PowerHw
+    BleService --&gt; CommandHandler
+    CommandHandler --&gt; EventQueue : schreibt
+    CommandHandler --&gt; OtaUpdater
+    MainButton --&gt; EventQueue : schreibt
+    BootButton --&gt; EventQueue : schreibt
+    Gps --&gt; EventQueue : schreibt
+    Storage --&gt; Adventure : lädt/speichert
+    Storage --&gt; GameState : lädt/speichert</div>
+<h3>2.2 core – Spiellogik (ohne Hardware, testbar auf dem Mac)</h3>
+<p>Feinentwurf mit Schritt 3 (29.11.2026). Die Regeln sind dieselben wie in der App (<code>game.dart</code>, <code>distance.dart</code>), damit App-Vorschau und Box gleich entscheiden. Feste Größen statt dynamischer Container: Ein Abenteuer hat höchstens 10 Wegpunkte, Texte haben feste Puffer (<code>FixedString</code>).</p>
+<div class="mermaid">classDiagram
+    direction LR
+    class Adventure {
+        +FixedString title
+        +Settings settings
+        +array~Waypoint,10~ waypoints
+        +uint8 count
+        +waypointCount() int
+        +isLast(index) bool
+    }
+    class Settings {
+        +Lang language
+        +Units units
+        +optional~TimeFmt~ timeFmt
+        +optional~DateFmt~ dateFmt
+        +uint16 maxAttemptsTotal (0 = unbegrenzt)
+        +FixedString rescueCode
+        +bool autoNext
+        +time() TimeFmt
+        +date() DateFmt
+    }
+    class Waypoint {
+        +FixedString title
+        +GeoPoint target
+        +float radiusM
+        +uint16 maxAttempts (0 = unbegrenzt)
+        +optional~TimeWindow~ window
+        +Messages messages
+    }
+    class TimeWindow {
+        +UtcTime from
+        +UtcTime to
+        +int16 offsetMin
+    }
+    class GameState {
+        +uint8 waypoint
+        +uint16 attemptsWaypoint
+        +uint16 attemptsTotal
+        +bool hasLast
+        +GeoPoint lastCounted
+        +bool finished
+        +bool ownerOpened
+        +bool started
+    }
+    class GameEngine {
+        +GameEngine(Adventure)
+        +state() GameState
+        +setState(GameState)
+        +phase() Phase
+        +attemptsLeft() int
+        +evaluate(GeoPoint pos, UtcTime now, EvalMode) EvalResult
+        +applyRescueCode(string_view code) bool
+        +resetAttempts()
+        +restart()
+        +setOwnerOpened(bool)
+        +markStarted()
+    }
+    class EvalResult {
+        +Outcome outcome
+        +float distanceM
+        +bool counted
+        +bool stateChanged
+        +int attemptsLeft
+        +WindowHint window
+        +bool openBox
+        +bool continueNext
+    }
+    class GameTexts {
+        +idle(GameEngine)$ DisplayLines
+        +result(GameEngine, EvalResult, UtcTime now)$ DisplayLines
+        +wrap(text, width)$ DisplayLines
+    }
+    class DistanceFormat {
+        +format(float meters, Units, Lang, bool yards)$ DistanceText
+        +formatNumber(double, decimals, Lang)$ string
+        +isNear(float meters)$ bool
+    }
+    class TimeFormat {
+        +formatWhen(UtcTime t, int16 offsetMin, UtcTime now, Settings)$ string
+    }
+    class GeoMath {
+        +distanceM(GeoPoint a, GeoPoint b)$ double
+        +average(GeoPoint* p, int n)$ GeoPoint
+    }
+    class TextCatalog {
+        +get(TextId, Lang, args)$ string
+        +raw(TextId, Lang)$ string
+        +nextLang(Lang)$ Lang
+    }
+    class RescueCodeInput {
+        +onPress(uint32 nowMs)
+        +onTick(uint32 nowMs) bool
+        +onLongPress() string
+        +digits() string
+        +reset()
+    }
+    class AdventureCodec {
+        +decode(bytes)$ expected~Adventure~
+        +encode(Adventure)$ bytes
+    }
+
+    Adventure *-- Settings
+    Adventure *-- "1..10" Waypoint
+    Waypoint *-- "0..1" TimeWindow
+    GameEngine --&gt; Adventure
+    GameEngine *-- GameState
+    GameEngine ..&gt; EvalResult : liefert
+    GameEngine ..&gt; GeoMath
+    GameTexts ..&gt; GameEngine
+    GameTexts ..&gt; DistanceFormat
+    GameTexts ..&gt; TimeFormat
+    GameTexts ..&gt; TextCatalog
+    AdventureCodec ..&gt; Adventure</div>
+<table><tr><th>Aufzählung</th><th>Werte</th></tr><tr><td><code>Phase</code></td><td><code>Empty</code> (kein Abenteuer) · <code>Ready</code> · <code>Locked</code> (Versuche aufgebraucht, abgeleitet) · <code>Finished</code> (letzter Wegpunkt erreicht)</td></tr><tr><td><code>EvalMode</code></td><td><code>Play</code> (Tastendruck im Spiel) · <code>Free</code> (zählt nie als Versuch, Spielstand läuft weiter: autoNext-Messung, Simulation „mit Spielstand“) · <code>Preview</code> (ändert nichts: Simulation „nur anzeigen“, „vom Besitzer geöffnet“)</td></tr><tr><td><code>Outcome</code></td><td><code>NoAdventure</code> · <code>AlreadyFinished</code> · <code>Locked</code> · <code>TooLate</code> · <code>TooEarly</code> · <code>Distance</code> · <code>Reached</code> · <code>Finished</code></td></tr><tr><td><code>WindowHint</code></td><td><code>None</code> · <code>From</code> (Zeile „ab …“) · <code>Until</code> (Zeile „bis …“)</td></tr></table>
+<p>Regeln von <code>evaluate</code> in dieser Reihenfolge (wie <code>Game.press</code> der App):</p>
+<p>1. Kein Abenteuer → <code>NoAdventure</code>. Schon geöffnet → <code>AlreadyFinished</code>. Keine Versuche übrig → <code>Locked</code>.</p>
+<p>2. Zeitfenster vorbei → <code>TooLate</code>, zählt nicht.</p>
+<p>3. Zu früh <b>und</b> im Radius → <code>TooEarly</code>, zählt nicht. Zu früh außerhalb des Radius zählt normal, mit Zeile „ab …“.</p>
+<p>4. Versuch zählt, außer bei ≤ 50 m Abstand zum letzten gezählten Versuch am selben Wegpunkt oder bei <code>Free</code>/<code>Preview</code>.</p>
+<p>5. Im Radius → <code>Reached</code> (nächster Wegpunkt, Versuche des Wegpunkts und letzte Position zurückgesetzt) bzw. <code>Finished</code> beim letzten Wegpunkt (<code>openBox</code>).</p>
+<p>6. Sonst <code>Distance</code> mit Entfernung, Zeitfenster-Zeile und verbleibenden Versuchen. War es der letzte Versuch, ist die Phase danach <code>Locked</code>.</p>
+<p>Ist „vom Besitzer geöffnet“ gesetzt, wertet die Engine wie <code>Preview</code> aus. GPS-Qualität (Satelliten, HDOP) und Mittelung prüft der BoxController vorher (Schritt 4). <code>AdventureCodec</code> folgt mit dem BLE-Protokoll in Schritt 5.</p>
+<h3>2.3 hal – Hardware</h3>
+<div class="mermaid">classDiagram
+    direction LR
+    class Display {
+        +init() bool
+        +restart() bool
+        +clear()
+        +text(x, y, string, Font)
+        +textCentered(y, string, Font)
+        +progressBar(x, y, w, h, permille)
+        +flush() bool
+        +setOn(bool)
+        +setBrightness(uint8)
+        +setRotated(bool)
+        +textWidth(string, Font) int
+        +separator(y)
+        +present() bool
+    }
+    class Servo {
+        +moveTo(uint16 pulseUs, uint16 durationMs) MoveResult
+        +hold(uint16 pulseUs)
+        +release()
+        -enable5V(bool)
+    }
+    class Buzzer {
+        +init()
+        +play(Sound)
+        +setVolume(Volume)
+        +stop()
+        +waitIdle(uint32 timeoutMs) bool
+    }
+    class LedRing {
+        +setPattern(LedPattern)
+        +update(uint32 nowMs)
+    }
+    class MainButton {
+        +start(EventQueue)
+        +isPressed() bool
+        +heldSinceBoot() bool
+        +heldMs() uint32
+    }
+    class BootButton {
+        +start(EventQueue)
+    }
+    class Gps {
+        +start(EventQueue)
+        +configure()
+        +latest() GpsFix
+        +setVerbose(bool)
+    }
+    class GpsFix {
+        +GeoPoint pos
+        +UtcTime time
+        +uint8 satellites
+        +float hdop
+        +bool fix3d
+    }
+    class PowerHw {
+        +init()
+        +hold(bool)
+        +vsysMv() int
+        +usbPresent() bool
+        +deepSleepUntilButton()
+        +resetReason() ResetReason
+        +vbusMv() int
+    }
+    class EventQueue {
+        +post(EventType) bool
+        +wait(Event, timeoutMs) bool
+    }
+    class Debouncer {
+        +update(bool pressed, uint32 nowMs) bool
+        +pressed() bool
+    }
+    Gps ..&gt; GpsFix
+    MainButton --&gt; Debouncer
+    BootButton --&gt; Debouncer</div>
+<h3>2.4 services und app</h3>
+<div class="mermaid">classDiagram
+    direction LR
+    class BoxController {
+        +run()
+        -handle(Event)
+        -enter(BoxScreen)
+        -startSession()
+        -measure()
+        -showResult(EvalResult)
+        -onReached(EvalResult)
+    }
+    class Screens {
+        +splash(version)
+        +holdToPowerOff(uint32 heldMs)
+        +poweringOff(ShutdownReason)
+        +bootHold()
+        +boot(Adventure)
+        +message(Messages, Lang)
+        +searching(GpsFix, int secondsLeft)
+        +result(EvalResult, Lang)
+        +lockCountdown(int seconds)
+        +blePairing(uint32 pin)
+        +bleStatus(BleState)
+        +simulationBanner()
+        +service(ServiceInfo)
+    }
+    class LockController {
+        +open(OpenReason) bool
+        +lockWithCountdown(LockMode) void
+        +cancelCountdown()
+        +calibrate(uint16 pulseUs)
+        +saveClosed(uint16 pulseUs)
+        +saveOpen(uint16 pulseUs)
+        +isLocked() bool
+    }
+    class PowerManager {
+        +begin(uint16 autoOffS)
+        +shutdownReason() ShutdownReason
+        +vsysMv() int
+        +secondsUntilAutoOff() int
+        +activity()
+        +tick(uint32 nowMs) PowerAction
+        +batteryLevel() BatteryLevel
+        +canLock() bool
+        +shutdown(ShutdownReason)
+        +setOtaActive(bool)
+    }
+    class Storage {
+        +init() bool
+        +loadParams() Params
+        +saveParams(Params)
+        +loadGameState() GameState
+        +saveGameState(GameState)
+        +loadAdventure() optional~Adventure~
+        +beginAdventureWrite(size, crc)
+        +writeAdventureChunk(offset, bytes)
+        +commitAdventure() bool
+        +factoryReset(ResetScope)
+    }
+    class ActivityLog {
+        +append(LogEntry)
+        +read(from, count) vector~LogEntry~
+        +clear()
+    }
+    class BleService {
+        +enable(uint32 timeoutMs)
+        +disable()
+        +isConnected() bool
+        +state() BleState
+        +notify(Channel, bytes)
+        -onPasskeyDisplay(uint32 pin)
+        -onAuthComplete(bool ok, bool isOwner)
+    }
+    class CommandHandler {
+        +onControl(bytes cbor)
+        +onConfigWrite(bytes cbor)
+        +onAdventureChunk(bytes)
+        +infoSnapshot() bytes
+    }
+    class OtaUpdater {
+        +begin(size, sha256) bool
+        +write(offset, bytes) bool
+        +finish() bool
+        +abort()
+        +confirmIfPending()$
+    }
+    class Simulator {
+        +set(GeoPoint pos, SimMode mode)
+        +clear()
+        +active() bool
+        +position() GeoPoint
+        +mode() SimMode
+    }
+    class Params {
+        +uint16 servoClosedUs
+        +uint16 servoOpenUs
+        +uint8 minSatellites
+        +float maxHdop
+        +uint16 autoOffS
+        +Volume volume
+        +bool ledEnabled
+        +uint8 brightness
+        +bool rotated
+        +Lang boxLanguage
+        +string bleName
+    }
+
+    BoxController --&gt; Screens
+    BoxController --&gt; LockController
+    BoxController --&gt; PowerManager
+    BoxController --&gt; Storage
+    BoxController --&gt; ActivityLog
+    BoxController --&gt; BleService
+    BoxController --&gt; Simulator
+    BleService --&gt; CommandHandler
+    CommandHandler --&gt; OtaUpdater
+    Storage ..&gt; Params</div>
+<h3>2.5 Events (Queue des BoxControllers)</h3>
+<table><tr><th>Event</th><th>Quelle</th><th>Inhalt</th></tr><tr><td><code>ButtonPressStart</code>, <code>ButtonShort</code> (&lt; 2 s), <code>ButtonLongHeld</code> (2 s erreicht, noch gedrückt), <code>ButtonLong</code> (nach ≥ 2 s losgelassen)</td><td>MainButton</td><td>–</td></tr><tr><td><code>BootShort</code>, <code>BootHold10s</code></td><td>BootButton</td><td>–</td></tr><tr><td><code>GpsUpdate</code></td><td>Gps (1 Hz)</td><td>– (BoxController liest <code>Gps::latest()</code>)</td></tr><tr><td><code>ResetGame</code></td><td>DebugConsole</td><td>– (nur Entwicklung)</td></tr><tr><td><code>BleConnected</code>, <code>BleDisconnected</code>, <code>BlePasskey</code></td><td>BleService</td><td>PIN</td></tr><tr><td><code>Command</code></td><td>CommandHandler</td><td>Befehl + Parameter (Öffnen, Verriegeln, Simulation, Auslösen, Servo kalibrieren, Test …)</td></tr><tr><td><code>AdventureReceived</code></td><td>CommandHandler</td><td>–</td></tr><tr><td><code>Tick</code></td><td>Timer (100 ms)</td><td>Zeit für Auto-Aus, Countdown, LED</td></tr></table>
+<p>Jedes Event trägt den Zeitstempel in ms. Die <code>EventQueue</code> liegt in <b>hal</b>, weil dort die ersten Erzeuger sitzen (Taster). Warum zwei Events für „lang“: Der Haupttaster schaltet die Versorgung direkt. Solange er gedrückt ist, bleibt die Box an. Ausgeschaltet wird deshalb erst beim Loslassen (<code>ButtonLong</code>), <code>ButtonLongHeld</code> gibt vorher Ton und Hinweis.</p>
+<h3>2.6 Schritt 4a: Messung, GPS-Simulation, Spielablauf</h3>
+<p>Feinentwurf 29.11.2026. Schritt 4 ist in drei Teile geteilt: <b>4a</b> GPS, Messung und Spielablauf mit Tönen und LED (Spielstand nur im RAM, GPS simuliert oder echt), <b>4b</b> Speicher (NVS, Protokoll), <b>4c</b> Servo, Verriegeln, Rettungscode an der Box. <code>GpsFix</code> wandert nach core, damit NMEA-Auswertung und Mittelung auf dem Mac testbar sind.</p>
+<div class="mermaid">classDiagram
+    direction LR
+    class GpsFix {
+        +bool valid
+        +GeoPoint pos
+        +bool hasTime
+        +UtcTime time
+        +uint8 satellites
+        +float hdop
+        +bool fix3d
+    }
+    class NmeaParser {
+        +feed(char c) bool
+        +fix() GpsFix
+        +sentences() uint32
+        +checksumErrors() uint32
+    }
+    class GpsMeasurement {
+        +start(uint32 nowMs, uint32 timeoutMs, GpsQuality)
+        +onFix(GpsFix, uint32 nowMs) State
+        +onTick(uint32 nowMs) State
+        +state() State
+        +position() GeoPoint
+        +time() UtcTime
+        +samples() int
+        +secondsLeft(uint32 nowMs) int
+    }
+    class Gps {
+        +start(EventQueue)
+        +latest() GpsFix
+        +setSimulated(bool)
+        +simulated() bool
+        +simSetPosition(GeoPoint)
+        +simSetQuality(SimQuality)
+        +simSetTime(UtcTime)
+        +simRestartAcquisition()
+    }
+    class LedRing {
+        +init()
+        +setPattern(LedPattern)
+        +setEnabled(bool)
+    }
+    class SimScript {
+        +next() SimStep
+        +setEnabled(bool)
+        +enabled() bool
+        +reset()
+        +index() int
+    }
+    class DebugConsole {
+        +start()
+    }
+    class BoxController {
+        -startMeasurement()
+        -finishMeasurement()
+        -showOutcome(EvalResult)
+    }
+    NmeaParser ..&gt; GpsFix
+    GpsMeasurement ..&gt; GpsFix
+    Gps *-- NmeaParser
+    Gps ..&gt; GpsFix
+    BoxController --&gt; Gps
+    BoxController --&gt; GpsMeasurement
+    BoxController --&gt; LedRing
+    BoxController --&gt; SimScript
+    DebugConsole --&gt; Gps
+    DebugConsole --&gt; SimScript
+    DebugConsole --&gt; EventQueue : press, reset</div>
+<table><tr><th>Klasse</th><th>Schicht</th><th>Aufgabe</th></tr><tr><td><code>NmeaParser</code></td><td>core</td><td>NMEA-Sätze zeichenweise zusammensetzen, Prüfsumme, GGA/RMC/GSA auswerten. Ein fertiger GGA-Satz ergibt einen neuen <code>GpsFix</code> (1 Hz)</td></tr><tr><td><code>GpsMeasurement</code></td><td>core</td><td>Eine Messung nach Tastendruck: warten, bis die Qualität reicht (3D-Fix, ≥ 5 Satelliten, HDOP ≤ 2,5, Uhrzeit), dann 5 Positionen mitteln. <code>State</code> = <code>Searching</code> · <code>Averaging</code> · <code>Done</code> · <code>NoFix</code> (nie ein Fix bis zur Zeitgrenze) · <code>BadFix</code> (Fix, aber zu ungenau). Zeitgrenze 3 min, in der Simulation 30 s</td></tr><tr><td><code>Gps</code></td><td>hal</td><td>UART1 mit 9600 Baud, eigener Task, meldet <code>GpsUpdate</code> jede Sekunde. <b>Simulation:</b> Statt der UART-Daten erzeugt derselbe Task Fixes aus einer gesetzten Position, Uhrzeit und Qualität. Nach <code>simRestartAcquisition()</code> dauert die „Satellitensuche“ 3 s</td></tr><tr><td><code>LedRing</code></td><td>hal</td><td>LED des Haupttasters (IO21, LEDC Timer 2/Kanal 2), eigener 20-ms-Timer. Muster nach Firmware-Konzept 6.4: <code>Off</code>, <code>On</code>, <code>Breathe</code>, <code>BlinkFast</code>, <code>BlinkSlow</code>, <code>BlinkSecond</code>, <code>DoubleFlash</code></td></tr><tr><td><code>SimScript</code></td><td>app</td><td>Ablauf für das Test-Abenteuer: je Messung die nächste Position (Wegpunkt + Abstand nach Norden) und optional eine Uhrzeit</td></tr><tr><td><code>DebugConsole</code></td><td>app</td><td>Befehle über USB (<code>idf.py monitor</code>): Position, Uhrzeit, GPS-Qualität setzen, Taster drücken, Spiel neu starten. Nur für die Entwicklung</td></tr><tr><td><code>TestAdventure</code></td><td>app</td><td>Fest eingebautes Test-Abenteuer, bis Abenteuer per App kommen (Schritt 5)</td></tr></table>
+<p>Neue Events: <code>GpsUpdate</code> (Gps, 1 Hz), <code>ResetGame</code> (DebugConsole). Ablauf im BoxController:</p>
+<div class="mermaid">stateDiagram-v2
+    [*] --&gt; Splash
+    Splash --&gt; Title : erstes Einschalten (1,5 s)
+    Splash --&gt; Idle : Bereit
+    Splash --&gt; Static : Gesperrt / Geöffnet
+    Title --&gt; Idle : 3 s
+    Idle --&gt; Searching : 3 s oder Taster kurz
+    Searching --&gt; Result : Messung fertig → evaluate(Play)
+    Searching --&gt; Result : NoFix / BadFix (zählt nicht)
+    Result --&gt; Searching : Taster kurz (Phase Bereit)
+    Result --&gt; Reached : Outcome Reached
+    Reached --&gt; NextIdle : autoNext (3,5 s)
+    Reached --&gt; [*] : ohne autoNext → Aus
+    NextIdle --&gt; Result : 3 s, evaluate(Free) mit derselben Position
+    Static --&gt; Static : Taster kurz → Text erneut
+    Result --&gt; [*] : Taster lang / Auto-Aus</div>
+<p>BOOT kurz zeigt bis 4c den Service-Status (BOOT kurz erneut: zurück). Während <code>Searching</code> und der zeitgesteuerten Bildschirme zählt das Auto-Aus nicht.</p>
+<h3>2.7 Schritt 4b: Speicher</h3>
+<p>Feinentwurf 29.11.2026, nach Firmware-Konzept 7.2.</p>
+<div class="mermaid">classDiagram
+    direction LR
+    class Storage {
+        +init() bool
+        +loadParams(Params) bool
+        +saveParams(Params) bool
+        +loadGameState(uint32 adventureId, GameState) bool
+        +saveGameState(uint32 adventureId, GameState) bool
+        +eraseGameState()
+    }
+    class ActivityLog {
+        +init() bool
+        +append(LogEntry) bool
+        +count() int
+        +read(int index, LogEntry) bool
+        +clear() bool
+    }
+    class LogEntry {
+        +uint32 utc
+        +int32 lat1e7
+        +int32 lon1e7
+        +uint32 distanceM
+        +uint8 waypoint
+        +LogResult result
+        +uint8 satellites
+        +uint8 hdop10
+        +uint16 vsysMv
+        +uint8 flags
+        +make(...)$ LogEntry
+    }
+    class LogRing {
+        +kCapacity = 200
+        +push() int slot
+        +slotOf(int index) int
+        +count() int
+    }
+    class AdventureId {
+        +of(Adventure)$ uint32
+    }
+    Storage ..&gt; Params
+    Storage ..&gt; GameState
+    ActivityLog *-- LogRing
+    ActivityLog ..&gt; LogEntry
+    BoxController --&gt; Storage
+    BoxController --&gt; ActivityLog</div>
+<table><tr><th>Klasse</th><th>Schicht</th><th>Aufgabe</th></tr><tr><td><code>AdventureId</code></td><td>core</td><td>CRC32 über alle spielrelevanten Felder des Abenteuers. Passt der gespeicherte Spielstand nicht zur Kennung (anderes Abenteuer), beginnt das Spiel von vorn</td></tr><tr><td><code>LogEntry</code>, <code>LogRing</code></td><td>core</td><td>Protokolleintrag mit genau 32 Byte und die Ringpuffer-Rechnung (200 Einträge, ältester wird überschrieben), auf dem Mac getestet</td></tr><tr><td><code>Storage</code></td><td>services</td><td>NVS-Namensraum <code>yarc</code>: Blob <code>params</code> und Blob <code>game</code> (Version, Abenteuer-Kennung, GameState). Jeder Blob beginnt mit einer Formatversion. Passt sie nicht, gelten die Standardwerte. Ein Commit im NVS ist atomar, auch bei Stromausfall</td></tr><tr><td><code>ActivityLog</code></td><td>services</td><td>LittleFS auf der Partition <code>storage</code> (Komponente <code>joltwallet/littlefs</code>), Datei <code>/data/log.bin</code>: Kopf (Version, Anfang, Anzahl) und 200 Plätze à 32 Byte. Je Auswertung ein Eintrag, dann der Kopf</td></tr></table>
+<p>Wann gespeichert wird (BoxController):</p>
+<ul><li><b>Spielstand:</b> nach jeder Auswertung mit <code>stateChanged</code>, nach <code>markStarted</code>, Neustart und Rettungscode. Nur wenn er sich wirklich geändert hat.</li><li><b>Protokoll:</b> jede Auswertung mit Position (gezählt, nicht gezählt, erreicht, geschafft, zu früh, zu spät, gesperrt) und jede gescheiterte Messung (kein GPS, zu ungenau). „Verriegeln und neu starten“ bzw. <code>reset</code> leert es.</li><li><b>Parameter:</b> beim ersten Start die Standardwerte, später bei Änderung per App (Schritt 5).</li></ul>
+<h3>2.8 Schritt 4c: Servo, Verriegeln, Rettungscode</h3>
+<p>Feinentwurf 29.11.2026, nach Firmware-Konzept 3.4, 4.2, 4.3 und 6.3. Der Countdown ist Teil des Ablaufs (BoxController, Tick), der LockController bewegt nur das Schloss und prüft den Akku.</p>
+<div class="mermaid">classDiagram
+    direction LR
+    class Servo {
+        +init()
+        +moveTo(uint16 fromUs, uint16 toUs, bool abortOnLowVoltage) MoveResult
+        +off()
+    }
+    class MoveResult {
+        +bool aborted
+        +int vsysBeforeMv
+        +int vsysMinMv
+    }
+    class LockController {
+        +LockController(Servo, PowerManager, Storage, Params)
+        +init()
+        +open() bool
+        +close() LockResult
+        +isLocked() bool
+        +known() bool
+    }
+    class BoxController {
+        -startLockCountdown()
+        -finishLock()
+        -onRescuePress()
+        -submitRescue()
+    }
+    Servo ..&gt; MoveResult
+    LockController --&gt; Servo
+    LockController --&gt; PowerManager : canLock()
+    LockController --&gt; Storage : Schlossstatus
+    BoxController --&gt; LockController
+    BoxController --&gt; RescueCodeInput</div>
+<table><tr><th>Teil</th><th>Verhalten</th></tr><tr><td><code>Servo</code> (hal)</td><td>LEDC Timer 0/Kanal 0, 50 Hz. Je Bewegung: 5 V ein (IO13), 20 ms warten, Puls in 0,6 s gleichmäßig von <code>fromUs</code> nach <code>toUs</code>, dabei VSYS messen. Danach PWM aus, IO12 LOW, 5 V aus und <b>400 ms warten, bevor wieder jemand auf I²C darf</b> (Rev 1, Störung durch den Boost). Das nächste Bild sendet die Display-Einstellungen ohnehin neu</td></tr><tr><td><code>LockController</code> (services)</td><td><code>close()</code>: verweigert unter 3,5 V am Akku (<code>LowBattery</code>), bricht unter 3,2 V ab (<code>Aborted</code>, Box bleibt offen). <code>open()</code>: nie wegen Unterspannung abbrechen, bei Einbruch einmal wiederholen. Merkt sich „verriegelt“ im NVS (Schlüssel <code>lock</code>), damit die nächste Bewegung von der richtigen Endlage startet. Ist der Stand unbekannt (neue Platine), fährt der Servo die Endlage direkt an</td></tr><tr><td><b>BOOT kurz</b></td><td>startet immer den Verriegel-Countdown (10 s, Ton je Sekunde, LED im Sekundentakt). Haupttaster kurz bricht ab („Verriegeln abgebrochen“). Bei 0: zwei Töne, Servo zu. Danach: Spiel <b>geöffnet</b> (letzter Wegpunkt erreicht) → neu starten (Wegpunkt 1, Protokoll leer); sonst weiter wie vorher, „vom Besitzer geöffnet“ wird gelöscht. Anschließend „Box verriegelt“ und Aus, damit kein Versuch am Versteck zählt</td></tr><tr><td><b>Letzter Wegpunkt</b></td><td>Spielstand speichern, Schlussnachricht und Fanfare, dann <code>open()</code></td></tr><tr><td><b>Gesperrt</b></td><td>Der Haupttaster gibt den Rettungscode ein (<code>RescueCodeInput</code>): kurze Drücke zählen die Ziffer, 1,5 s Pause schließt sie ab, langer Druck prüft. Ohne eingegebene Ziffer bleibt der lange Druck „Aus“. Richtig → Versuche zurück, Messung. Falsch → „Falscher Code“, weiter gesperrt</td></tr><tr><td><b>Vom Besitzer geöffnet</b></td><td>Beim Einschalten „Vom Besitzer geöffnet“, keine Messung. Bis zur App (Schritt 5) setzt die Konsole das mit <code>open</code></td></tr></table>
+<p>Der Service-Status liegt ab 4c auf dem Konsolenbefehl <code>service</code> (BOOT kurz ist jetzt „verriegeln“). Neue Events: <code>LockRequest</code> (BOOT kurz, Konsole <code>lock</code>), <code>OwnerOpen</code> (Konsole <code>open</code>, später App), <code>ServiceToggle</code> (Konsole).</p>
+<h3>2.9 Schritt 5a: Bluetooth (Kopplung, Besitzer, erste Befehle)</h3>
+<p>Feinentwurf 29.11.2026, Protokoll: <a href="BLE-Protokoll.md">BLE-Protokoll.md</a>. Abgestimmt: Anfrage/Antwort über drei Charakteristiken, Test mit einem Python-Werkzeug auf dem Mac, App-Seite nach 5a–5c.</p>
+<div class="mermaid">classDiagram
+    direction LR
+    class CborWriter {
+        +map(n) / array(n)
+        +key(text) / text / uint / sint / boolean / real / bytes / null
+        +data() bytes
+    }
+    class CborReader {
+        +CborReader(bytes)
+        +find(key) CborReader
+        +asInt() / asText() / asBool() / asReal()
+        +valid() bool
+    }
+    class BleService {
+        +init(EventQueue)
+        +enable(uint32 timeoutMs)
+        +disable()
+        +state() BleState
+        +passkey() uint32
+        +hasOwner() bool
+        +takeRequest(bytes) bool
+        +send(bytes, int id)
+        +releaseOwner()
+    }
+    class CommandHandler {
+        +handle(bytes request) Reply
+        +statusEvent() bytes
+    }
+    class BoxController {
+        -onBle(Event)
+        -publishStatus()
+    }
+    BleService ..&gt; CborWriter : Teile
+    CommandHandler ..&gt; CborReader
+    CommandHandler ..&gt; CborWriter
+    BoxController --&gt; BleService
+    BoxController --&gt; CommandHandler
+    CommandHandler --&gt; GameEngine
+    CommandHandler --&gt; LockController</div>
+<p>Threads: NimBLE läuft in seinem eigenen Host-Task. Er führt <b>nichts</b> aus, sondern legt eine Anfrage in ein Fach (höchstens eine, sonst <code>busy</code>) und reiht <code>BleRequest</code> ein. Der BoxController holt sie ab, lässt den CommandHandler antworten und sendet die Antwort über <code>BleService::send</code> (Notify, aus dem Ablauf-Task erlaubt). Kopplung und Verbindung melden sich als Events <code>BlePasskey</code>, <code>BleConnected</code>, <code>BleDisconnected</code>, <code>BleTimeout</code>.</p>
+<table><tr><th>Teil</th><th>Schicht</th><th>Aufgabe</th></tr><tr><td><code>CborWriter</code>, <code>CborReader</code></td><td>core</td><td>kleines CBOR nach RFC 8949: Maps, Arrays, Texte, Byte-Strings, Ganzzahlen, Kommazahlen (Half/Single/Double lesen, Double schreiben), bool, null. Nur feste Längen. Auf dem Mac getestet</td></tr><tr><td><code>BleService</code></td><td>services</td><td>NimBLE: Werbung, Koppeln (Secure Connections, Box zeigt die PIN), Bonding im NVS, Besitzerregel (mit Besitzer keine neue Kopplung), GATT-Service, Notify mit Aufteilen großer Antworten</td></tr><tr><td><code>CommandHandler</code></td><td>app</td><td>Befehle aus BLE-Protokoll 3 ausführen. Läuft im Ablauf-Task und darf deshalb GameEngine, LockController und Storage direkt nutzen</td></tr><tr><td>BoxController</td><td>app</td><td>Bluetooth beim Einschalten mit ≥ 3 s Halten, Bildschirme „Bluetooth an“, PIN, „Verbunden“. Während der Verbindung keine Messungen und kein Auto-Aus</td></tr></table>
+<h3>2.10 Schritt 5b: Parameter, Protokoll, GPS-Test, Servo einstellen</h3>
+<p>Feinentwurf 30.11.2026, Befehle aus <a href="BLE-Protokoll.md">BLE-Protokoll</a> 3 und 4.</p>
+<table><tr><th>Teil</th><th>Änderung</th></tr><tr><td><code>Params</code></td><td>Ein einziges Objekt in <code>main.cpp</code>, BoxController und LockController halten <b>Verweise</b> darauf (bisher hatte der BoxController eine Kopie, die Endlagen im LockController hätten Änderungen nicht gesehen). Neu: <code>yards</code>, <code>bleName</code>. Formatversion im NVS 2</td></tr><tr><td><code>ParamsCodec</code> (core)</td><td><code>Params</code> ↔ CBOR-Map mit den Schlüsseln aus Protokoll 4, Prüfung der Wertebereiche. Eine fehlerhafte Teilmenge ändert nichts (alles oder nichts). Auf dem Mac getestet</td></tr><tr><td><code>Servo</code> (hal)</td><td>Neu <code>beginLive()</code> / <code>setLive(us)</code> / <code>endLive()</code> für das Einstellen: 5 V bleiben an, der Servo folgt dem Schieberegler</td></tr><tr><td>BoxController</td><td><code>afterServo()</code>: nach jeder Servobewegung das Display komplett neu starten (<code>Display::restart</code>) und neu zeichnen. Während des Live-Einstellens wird das Display <b>nicht</b> beschrieben (Rev 1: I²C gestört, solange der Boost läuft). Der Bildschirm „Servo einstellen“ steht vorher, danach Neustart des Displays</td></tr><tr><td>Befehle</td><td><code>getConfig</code>, <code>setConfig</code> (speichert und wendet sofort an: Helligkeit, Drehung, Lautstärke, LED, Auto-Aus, Sprache, Name), <code>logRead {from, count ≤ 50}</code>, <code>logClear</code>, <code>gpsTest {on}</code> (Ereignis <code>gps</code> jede Sekunde), <code>servoMove</code>, <code>servoSave</code>, <code>servoTest</code>, <code>servoEnd</code>, <code>test {what}</code></td></tr></table>
+<h3>2.11 Schritt 5c: Abenteuer übertragen, Simulation per App</h3>
+<p>Feinentwurf 30.11.2026, Protokoll: <a href="BLE-Protokoll.md">BLE-Protokoll</a> 3 und 5.</p>
+<div class="mermaid">classDiagram
+    direction LR
+    class AdventureCodec {
+        +decode(bytes, Adventure, DecodeError)$ bool
+        +encode(Adventure)$ bytes
+        +parseIsoTime(text, UtcTime, int16 offsetMin)$ bool
+    }
+    class AdventureStore {
+        +load(Adventure) bool
+        +begin(size, crc32) bool
+        +write(offset, bytes) bool
+        +received() size
+        +commit(Adventure, DecodeError) bool
+        +save(bytes) bool
+    }
+    class BleService {
+        +beginBulk(size)
+        +takeBulk(bytes) bool
+    }
+    AdventureStore ..&gt; AdventureCodec
+    BoxController --&gt; AdventureStore
+    BoxController --&gt; BleService</div>
+<table><tr><th>Teil</th><th>Schicht</th><th>Aufgabe</th></tr><tr><td><code>AdventureCodec</code></td><td>core</td><td>CBOR mit den Schlüsseln des App-JSON (<code>Adventure.toJson()</code>) ↔ <code>Adventure</code>. Unbekannte Schlüssel (Karten, Medien, Finale) werden übergangen. Prüft: 1–10 Wegpunkte, Breite/Länge gültig, Radius 10–2000 m, Texte passen in die Puffer und in den Zeichenvorrat der Box. Zeiten als ISO 8601 mit Offset, der Offset bleibt für die Anzeige. Auf dem Mac getestet, auch Hin und Zurück</td></tr><tr><td><code>BleService</code></td><td>services</td><td>Puffer für <code>bulk</code>: <code>beginBulk(size)</code> legt ihn an (bis 32 KB, PSRAM), der Host-Task schreibt die Blöcke an ihren Offset, der Ablauf-Task holt das Ganze mit <code>takeBulk()</code></td></tr><tr><td><code>AdventureStore</code></td><td>services</td><td>Datei <code>/data/adv.cbor</code> auf LittleFS: erst <code>adv.tmp</code> schreiben, CRC und Inhalt prüfen, dann umbenennen. Beim Start laden. Fehlt die Datei, ist „Kein Abenteuer“ geladen</td></tr><tr><td>Simulation</td><td>app</td><td><code>simulate {lat, lon, mode}</code> setzt die Position, <code>trigger</code> oder ein kurzer Tastendruck wertet aus (<code>show</code> = Preview, <code>play</code> = Free). Display mit „SIMULATION“ oben, Ergebnis als Ereignis <code>result</code> an die App, Protokolleinträge mit Kennzeichen „Simulation“. Endet beim Trennen</td></tr></table>
+<p>Das fest eingebaute Test-Abenteuer bleibt für die Entwicklung: Der Konsolenbefehl <code>testadv</code> schreibt es wie eine Übertragung in den Speicher. Ohne gespeichertes Abenteuer zeigt die Box „Kein Abenteuer geladen“.</p>
+<h2>3. Sequenzdiagramme</h2>
+<h3>3.1 Einschalten und Spielzug</h3>
+<div class="mermaid">sequenceDiagram
+    autonumber
+    actor Spieler
+    participant BTN as MainButton
+    participant BC as BoxController
+    participant ST as Storage
+    participant GE as GameEngine
+    participant GPS as Gps
+    participant SCR as Screens
+    participant LOG as ActivityLog
+    participant PM as PowerManager
+
+    Spieler-&gt;&gt;BTN: drückt Taster (Gerät startet)
+    Note over BC: Bootloader-Hook hält POWER_HOLD
+    BC-&gt;&gt;ST: loadParams(), loadGameState(), loadAdventure()
+    BC-&gt;&gt;GE: GameEngine(adventure), setState(state)
+    BC-&gt;&gt;SCR: message(start des aktiven Wegpunkts)
+    BC-&gt;&gt;SCR: searching(...)
+    loop bis Fix gut genug (max. 3 min)
+        GPS--&gt;&gt;BC: GpsUpdate(fix)
+        BC-&gt;&gt;SCR: searching(fix, Restzeit)
+    end
+    BC-&gt;&gt;BC: 5 Positionen mitteln (GeoMath.average)
+    BC-&gt;&gt;GE: evaluate(pos, utc)
+    GE--&gt;&gt;BC: EvalResult
+    alt Versuch gezählt / Zustand geändert
+        BC-&gt;&gt;ST: saveGameState(state)
+    end
+    BC-&gt;&gt;LOG: append(Eintrag)
+    BC-&gt;&gt;SCR: result(EvalResult)
+    BC-&gt;&gt;PM: activity()
+    alt Taster kurz
+        BTN--&gt;&gt;BC: ButtonShort → neue Messung (zurück zu 5)
+    else Taster lang
+        BTN--&gt;&gt;BC: ButtonLong
+        BC-&gt;&gt;PM: shutdown(Taster)
+    else 30 s nichts
+        PM--&gt;&gt;BC: tick() = Shutdown
+        BC-&gt;&gt;PM: shutdown(Zeit)
+    end</div>
+<h3>3.2 Letzter Wegpunkt erreicht → Box öffnet</h3>
+<div class="mermaid">sequenceDiagram
+    autonumber
+    participant BC as BoxController
+    participant GE as GameEngine
+    participant ST as Storage
+    participant SCR as Screens
+    participant BZ as Buzzer
+    participant LC as LockController
+    participant SV as Servo
+    participant PM as PowerManager
+
+    BC-&gt;&gt;GE: evaluate(pos, utc)
+    GE--&gt;&gt;BC: EvalResult(Finished, openBox = true)
+    BC-&gt;&gt;ST: saveGameState(finished = true)
+    Note right of BC: zuerst speichern, dann bewegen:&lt;br/&gt;bei Abbruch bleibt „finished“ und&lt;br/&gt;der nächste Start öffnet erneut
+    BC-&gt;&gt;SCR: message(reached) 3,5 s
+    BC-&gt;&gt;BZ: play(Fanfare)
+    BC-&gt;&gt;LC: open(GameFinished)
+    LC-&gt;&gt;SV: moveTo(servoOpenUs, 600 ms)
+    alt Spannung eingebrochen
+        SV--&gt;&gt;LC: MoveResult(Brownout)
+        LC-&gt;&gt;SV: moveTo(servoOpenUs, 600 ms) – 2. Versuch
+    end
+    SV--&gt;&gt;LC: ok, 5 V aus
+    LC--&gt;&gt;BC: true
+    BC-&gt;&gt;SCR: Schlussnachricht
+    BC-&gt;&gt;PM: activity()</div>
+<h3>3.3 Bluetooth aktivieren und erstes Koppeln (Besitzer)</h3>
+<div class="mermaid">sequenceDiagram
+    autonumber
+    actor Besitzer
+    participant BTN as MainButton
+    participant BC as BoxController
+    participant BLE as BleService
+    participant ST as Storage
+    participant SCR as Screens
+    participant LED as LedRing
+    participant App
+
+    Besitzer-&gt;&gt;BTN: einschalten, ≥ 3 s halten
+    BTN--&gt;&gt;BC: heldSinceBoot ≥ 3 s
+    BC-&gt;&gt;BLE: enable(60 s)
+    BC-&gt;&gt;LED: setPattern(BlinkFast)
+    BC-&gt;&gt;SCR: bleStatus(Advertising)
+    App-&gt;&gt;BLE: verbinden
+    alt noch kein Besitzer
+        BLE-&gt;&gt;BC: BlePasskey(123456)
+        BC-&gt;&gt;SCR: blePairing(123456)
+        Besitzer-&gt;&gt;App: PIN eingeben
+        App-&gt;&gt;BLE: Pairing (Secure Connections)
+        BLE-&gt;&gt;ST: Bond speichern, Besitzer = dieses Handy
+    else Besitzer bekannt
+        BLE-&gt;&gt;BLE: Bond prüfen
+        Note over BLE: fremdes Handy → trennen
+    end
+    BLE--&gt;&gt;BC: BleConnected
+    BC-&gt;&gt;LED: setPattern(BlinkSlow)
+    BC-&gt;&gt;SCR: bleStatus(Connected)
+    Note over BC: Tastendrücke zählen jetzt nicht als Versuch</div>
+<h3>3.4 Abenteuer übertragen und verriegeln</h3>
+<div class="mermaid">sequenceDiagram
+    autonumber
+    participant App
+    participant BLE as BleService
+    participant CH as CommandHandler
+    participant ST as Storage
+    participant BC as BoxController
+    participant PM as PowerManager
+    participant LC as LockController
+    participant SCR as Screens
+    participant BZ as Buzzer
+
+    App-&gt;&gt;BLE: Adventure: Start(Größe, CRC)
+    BLE-&gt;&gt;CH: onAdventureChunk(Header)
+    CH-&gt;&gt;ST: beginAdventureWrite(size, crc)
+    loop Blöcke
+        App-&gt;&gt;BLE: Adventure: Block(offset, daten)
+        BLE-&gt;&gt;CH: onAdventureChunk(...)
+        CH-&gt;&gt;ST: writeAdventureChunk(...)
+    end
+    App-&gt;&gt;BLE: Adventure: Ende
+    CH-&gt;&gt;ST: commitAdventure() – CRC prüfen, umbenennen
+    CH-&gt;&gt;BC: Event AdventureReceived
+    BC-&gt;&gt;ST: saveGameState(Ready, Wegpunkt 1)
+    App-&gt;&gt;BLE: Control: Verriegeln (neu starten)
+    BLE-&gt;&gt;CH: onControl
+    CH-&gt;&gt;BC: Event Command(Lock, Restart)
+    BC-&gt;&gt;PM: canLock()?
+    alt Akku &lt; 3,5 V
+        BC-&gt;&gt;SCR: „Erst laden“
+        BC--&gt;&gt;App: Fehler LowBattery
+    else ok
+        BC-&gt;&gt;LC: lockWithCountdown(Restart)
+        loop 10 … 1 s
+            LC-&gt;&gt;SCR: lockCountdown(n)
+            LC-&gt;&gt;BZ: play(Tick)
+        end
+        LC-&gt;&gt;BZ: play(LockDouble)
+        LC-&gt;&gt;LC: Servo → servoClosedUs
+        BC-&gt;&gt;ST: saveGameState(…)
+        BC--&gt;&gt;App: ok
+    end</div>
+<h3>3.5 Besitzer öffnet per App und verriegelt wieder</h3>
+<div class="mermaid">sequenceDiagram
+    autonumber
+    participant App
+    participant CH as CommandHandler
+    participant BC as BoxController
+    participant LC as LockController
+    participant ST as Storage
+    participant SCR as Screens
+
+    App-&gt;&gt;CH: Control: Öffnen
+    CH-&gt;&gt;BC: Command(Open)
+    BC-&gt;&gt;ST: saveGameState(openedByOwner = true)
+    BC-&gt;&gt;LC: open(Owner)
+    BC-&gt;&gt;SCR: „Vom Besitzer geöffnet“
+    Note over BC: Spielstand bleibt erhalten,&lt;br/&gt;keine Versuche zählen
+    App-&gt;&gt;CH: Control: Verriegeln (fortsetzen | neu starten)
+    CH-&gt;&gt;BC: Command(Lock, mode)
+    BC-&gt;&gt;LC: lockWithCountdown(mode)
+    alt fortsetzen
+        BC-&gt;&gt;ST: saveGameState(openedByOwner = false)
+    else neu starten
+        BC-&gt;&gt;ST: saveGameState(reset), ActivityLog.clear()
+    end</div>
+<h3>3.6 Firmware-Update über Bluetooth</h3>
+<div class="mermaid">sequenceDiagram
+    autonumber
+    participant App
+    participant CH as CommandHandler
+    participant OTA as OtaUpdater
+    participant PM as PowerManager
+    participant BC as BoxController
+    participant Boot as Bootloader
+
+    App-&gt;&gt;CH: Control: OTA-Start(Größe, SHA-256)
+    CH-&gt;&gt;PM: Akku ≥ 3,6 V oder USB?
+    CH-&gt;&gt;OTA: begin(size, sha)
+    CH-&gt;&gt;PM: setOtaActive(true) – kein Auto-Aus
+    loop Blöcke
+        App-&gt;&gt;CH: OTA-Block(offset, daten)
+        CH-&gt;&gt;OTA: write(...)
+    end
+    App-&gt;&gt;CH: OTA-Ende
+    CH-&gt;&gt;OTA: finish() – Hash prüfen, Boot-Slot setzen
+    OTA--&gt;&gt;App: ok, Neustart
+    CH-&gt;&gt;BC: Command(Reboot)
+    BC-&gt;&gt;Boot: esp_restart()
+    Boot-&gt;&gt;Boot: Hook: POWER_HOLD high
+    Boot-&gt;&gt;BC: neue Firmware startet (auf Probe)
+    BC-&gt;&gt;OTA: confirmIfPending() nach Selbsttest
+    alt Selbsttest ok
+        OTA-&gt;&gt;OTA: als gültig markieren
+    else Absturz / Test fehlgeschlagen
+        Boot-&gt;&gt;Boot: Rollback auf alte Firmware
+    end</div>
+<h3>3.7 Ausschalten (Taster lang, Auto-Aus, Akku leer)</h3>
+<div class="mermaid">sequenceDiagram
+    autonumber
+    actor Spieler
+    participant BTN as MainButton
+    participant BC as BoxController
+    participant PM as PowerManager
+    participant BZ as Buzzer
+    participant SCR as Screens
+    participant HW as PowerHw
+
+    alt Taster lang
+        Spieler-&gt;&gt;BTN: hält Taster
+        BTN--&gt;&gt;BC: ButtonLongHeld (nach 2 s)
+        BC-&gt;&gt;BZ: play(LongPress)
+        BC-&gt;&gt;SCR: holdToPowerOff() „Loslassen“
+        Spieler-&gt;&gt;BTN: lässt los
+        BTN--&gt;&gt;BC: ButtonLong
+    else Auto-Aus oder Akku leer (nur am Akku)
+        BC-&gt;&gt;PM: tick(now) bei jedem Tick
+        PM--&gt;&gt;BC: WarnAutoOff (10 s vorher)
+        BC-&gt;&gt;BZ: play(Warning)
+        PM--&gt;&gt;BC: Shutdown, shutdownReason()
+    end
+    BC-&gt;&gt;BZ: play(PowerOff)
+    BC-&gt;&gt;SCR: poweringOff(Grund), 0,6 s
+    BC-&gt;&gt;BC: Display leeren und aus, waitIdle()
+    BC-&gt;&gt;PM: shutdown(Grund)
+    PM-&gt;&gt;HW: hold(false)
+    alt kein USB
+        PM-&gt;&gt;HW: deepSleepUntilButton(), Versorgung fällt ab
+    else USB über JP3
+        Note over PM: 3 s warten, Gerät bleibt an
+        PM-&gt;&gt;HW: hold(true)
+        PM--&gt;&gt;BC: kehrt zurück, Status anzeigen
+    end</div>
+<h2>4. Dokumentation im Code</h2>
+<ul><li><b>Einheitlicher Dateikopf</b> in jeder Datei:</li></ul>
+<p>  ```cpp</p>
+<p>  /**</p>
+<p>   * @file    game_engine.hpp</p>
+<p>   * @brief   Spielregeln der YARC-Box: Auswertung einer Position gegen den</p>
+<p>   *          aktiven Wegpunkt (Entfernung, Zeitfenster, Versuche).</p>
+<p>   * @layer   core (ohne ESP-IDF, auf dem Mac testbar)</p>
+<p>   * @license MIT, © 2026 yarc.de</p>
+<p>   */</p>
+<p>  ```</p>
+<ul><li><b>Jede Klasse und jede öffentliche Methode</b> mit Doxygen-Kommentar: Zweck, Parameter, Rückgabe, Nebenwirkungen (z. B. „schreibt NVS“, „blockiert 600 ms“), Thread (Ablauf-Task, GPS-Task, BLE-Task).</li><li><b>Wichtige Zeilen</b> kommentiert, besonders Hardware-Eigenheiten von Rev 1 (z. B. „I²C erst 400 ms nach 5 V aus“).</li><li>Sprache der Kommentare: Deutsch. Bezeichner im Code: Englisch.</li></ul>
+<h2>5. Umsetzungsstand</h2>
+<table><tr><th>Schritt</th><th>Stand</th><th>Inhalt im Code</th></tr><tr><td>1 Gerüst</td><td><b>auf der Platine geprüft 29.11.2026</b></td><td><code>firmware/yarc_box</code>: Partitionstabelle, Bootloader-Hook, <code>drivers</code> (sh1106 mit Drehung), hal (<code>PowerHw</code>, <code>Display</code>, <code>Buzzer</code>, <code>MainButton</code>, <code>BootButton</code>, <code>EventQueue</code>, <code>Debouncer</code>), services (<code>PowerManager</code>, <code>Params</code> mit Standardwerten), app (<code>Screens</code>, <code>BoxController</code>)</td></tr><tr><td>2 Schrift und Texte</td><td><b>gebaut 29.11.2026</b>, auf der Platine noch nicht geprüft</td><td>Pixelschriften Spleen 8×16 und misc-fixed 5×8 (<code>fonts/</code>, <code>tools/gen_fonts.py</code> → <code>drivers/pixel_fonts.c</code>), Texttabelle <code>texts/box_texts.tsv</code> (<code>tools/gen_texts.py</code> → <code>core/box_texts.hpp</code>, optional <code>box_texts.dart</code> der App), core (<code>Lang</code>, <code>TextCatalog</code>), <code>utf8.hpp</code> in drivers</td></tr><tr><td>3 Spiellogik</td><td><b>auf dem Mac getestet 29.11.2026</b> (37 Tests, Werte mit der App abgeglichen)</td><td>core: <code>Adventure</code>, <code>GameState</code>, <code>GameEngine</code>, <code>GameTexts</code>, <code>DistanceFormat</code>, <code>TimeFormat</code>, <code>GeoMath</code>, <code>RescueCodeInput</code>, <code>FixedString</code>, <code>UtcTime</code>; Tests in <code>test/host</code></td></tr><tr><td>4a Spielablauf</td><td><b>auf der Platine geprüft 29.11.2026</b> (GPS simuliert). Testskript auf dem Mac durchgespielt (43 Tests)</td><td>core: <code>NmeaParser</code>, <code>GpsMeasurement</code>, <code>GpsFix</code>; hal: <code>Gps</code> (mit Simulation), <code>LedRing</code>, Spieltöne im <code>Buzzer</code>; app: <code>BoxController</code> mit Spielablauf, <code>Screens</code> (Titel, Zeilen, Suche), <code>TestAdventure</code>, <code>SimScript</code>, <code>DebugConsole</code></td></tr><tr><td>4b Speicher</td><td><b>auf der Platine geprüft 29.11.2026</b> (nach Behebung des Stacküberlaufs)</td><td>core: <code>AdventureId</code>, <code>LogEntry</code>, <code>LogRing</code>; services: <code>Storage</code> (NVS), <code>ActivityLog</code> (LittleFS, Komponente <code>joltwallet/littlefs</code> 1.22); Konsole <code>state</code>, <code>reset</code> leert das Protokoll</td></tr><tr><td>4c Schloss</td><td><b>auf der Platine geprüft 29.11.2026</b> (GPS simuliert)</td><td>hal: <code>Servo</code>; services: <code>LockController</code>, Schlossstatus im NVS; app: Verriegel-Countdown (BOOT kurz), Öffnen am Ende, Rettungscode-Eingabe, Konsole <code>lock</code>, <code>open</code>, <code>service</code></td></tr><tr><td>5a Bluetooth</td><td><b>auf der Platine geprüft 30.11.2026</b>: Werbung, Koppeln mit PIN (Mac als Besitzer), <code>setTime</code>, <code>info</code> (geteilte Antwort), <code>status</code>, <code>open</code>, <code>lock continue/restart</code> mit Countdown-Ereignissen, fremdes Handy (iPhone) abgewiesen, <code>release</code> und neues Koppeln. Dazu das Reset-Menü (BOOT 10 s, Firmware-Konzept 2.3), aus Schritt 7 vorgezogen, „Besitzer löschen“ auf der Platine geprüft</td><td>core: <code>CborWriter</code>/<code>CborReader</code>; services: <code>BleService</code> (NimBLE); app: <code>ble_commands.cpp</code>, Bildschirme „Bluetooth an“/PIN/„Verbunden“, Konsole <code>ble</code>; Werkzeug <code>tools/yarc_ble.py</code></td></tr><tr><td>5b Parameter, Protokoll, Servo</td><td><b>auf der Platine geprüft 30.11.2026</b></td><td>core: <code>Params</code> (aus services), <code>ParamsCodec</code>; drivers: <code>volume.hpp</code>; hal: Servo live; app: <code>afterServo()</code> (Display-Neustart nach jeder Servofahrt), Befehle <code>getConfig</code>, <code>setConfig</code>, <code>logRead</code>, <code>logClear</code>, <code>gpsTest</code>, <code>test</code>, <code>servoMove/Save/Test/End</code></td></tr><tr><td>5c Abenteuer, Simulation</td><td><b>auf der Platine geprüft 30.11.2026</b></td><td>core: <code>AdventureCodec</code> (CBOR ↔ Abenteuer, ISO-Zeiten), <code>charset.hpp</code>; services: <code>AdventureStore</code> (LittleFS), Bulk-Empfang im <code>BleService</code>; app: <code>adventureBegin/Commit/Read</code>, <code>simulate</code>, <code>trigger</code>, <code>simulateEnd</code>, Ereignis <code>result</code>, Konsole <code>testadv</code>. Ohne gespeichertes Abenteuer „Kein Abenteuer geladen“</td></tr><tr><td>5d App, 6, 7</td><td>offen</td><td>–</td></tr></table>
+<p>Abweichungen von den Diagrammen, bewusst bis Schritt 4:</p>
+<ul><li><code>Params</code> hat noch keine Box-Sprache und keinen BLE-Namen und wird noch nicht gespeichert (Storage folgt in Schritt 4).</li><li>Service- und Statustexte (kleine Schrift) bleiben Deutsch. Systemtexte kommen aus dem TextCatalog in der Box-Sprache.</li><li>BOOT kurz verriegelt (4c), den Service-Status zeigt der Konsolenbefehl <code>service</code>. Die Sprachprobe aus Schritt 2 ist entfernt. Die Box-Sprache bleibt Deutsch, bis die App sie setzt (Schritt 5).</li><li>Stack des Ablauf-Tasks (app_main) auf 8 KB erhöht (<code>CONFIG_ESP_MAIN_TASK_STACK_SIZE</code>), wegen der Textzeilen im Ablauf-Task.</li><li><b>Große Objekte nie als Kopie auf dem Stack:</b> <code>Adventure</code> hat ca. 9,5 KB. <code>a = Adventure{}</code> in 4b ließ den Stack überlaufen und zerstörte die Partitionsliste von ESP-IDF. Folge: Jedes NVS-Schreiben galt als „gefährlich“, <code>abort()</code>, Absturzschleife. Behoben mit <code>Adventure::clear()</code>. Dazu zwei Schutzmaßnahmen: Watchpoint am Stackende (<code>CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK</code>) meldet Überläufe sofort, und gefährliche Flash-Schreibzugriffe geben einen Fehler zurück statt abzubrechen (<code>CONFIG_SPI_FLASH_DANGEROUS_WRITE_FAILS</code>).</li><li>BLE: Ein gekoppeltes Handy verschlüsselt oft selbst, bevor der Verbindungs-Rückruf läuft. <code>BleService</code> prüft deshalb erst, ob die Verbindung schon sicher ist (sonst zweiter Sicherheitsablauf, Trennung nach 10 s).</li><li>Nach jeder Servobewegung startet das Display komplett neu (<code>afterServo()</code>, umgesetzt in 5b). Das bloße Neusenden des Bildes reichte bei Rev 1 nicht immer.</li><li><b>Vorgemerkt für die App (5d):</b> Bei geschafftem Spiel (<code>phase: finished</code>) nur „Verriegeln und neu starten“ anbieten. <code>continue</code> hält den Zustand „geschafft“.</li><li>Rev 1: Beim Fahren des Servos bricht die USB-Verbindung des ESP ab (Störung durch den 5-V-Wandler), Konsole und Flashen gehen erst nach USB-Neustecken oder RESET wieder. Die Box selbst läuft weiter.</li><li>GPS-Modul: noch keine UBX-Einstellung (Fußgänger-Modus, nur GGA/RMC/GSA). Kommt mit dem ersten Test draußen.</li><li>Warnung vor dem Auto-Aus: 10 s vorher zwei Töne (bei 30 s Auto-Aus).</li><li><code>AdventureCodec</code> fehlt noch (Schritt 5, mit dem BLE-Protokoll). Schritt 4 nutzt ein fest eingebautes Test-Abenteuer.</li><li>Abweichungen von der App, bewusst: Französischer Tausendertrenner ist U+00A0 statt U+202F (nicht in der Schrift der Box). Zu lange Wörter in Nachrichten werden hart geteilt.</li><li>Ortszeit für Zeitfenster: Offset aus dem ISO-Zeitpunkt der Planung (z. B. „+01:00“), keine Zeitzonen-Datenbank. Yards statt Fuß kommen als Parameter vom Aufrufer (App: Region des Handys).</li></ul>
+<script>mermaid.initialize({startOnLoad:true,theme:"default"});</script></body></html>

@@ -1,0 +1,30 @@
+.DS_Store
+# KiCad
+*.lck
+*.kicad_prl
+*-backups/
+fp-info-cache
+hardware/kicad/.history/
+# ESP-IDF
+firmware/**/build/
+firmware/**/build-host/
+firmware/**/sdkconfig
+firmware/**/sdkconfig.old
+firmware/**/managed_components/
+firmware/**/.cache/
+firmware/**/.project
+firmware/**/.cproject
+firmware/**/.clangd
+firmware/**/.settings/
+# Werkzeuge
+hardware/tools/freerouting/
+*.log
+firmware/**/tools/.venv/
+# SolidCraft-Sicherungen
+*.sc.bak
+# Erzeugte Zwischendateien der Platinen-Skripte (enthalten lokale Pfade)
+hardware/tools/yarc.net
+hardware/tools/route/
+hardware/en/
+# Release-Ausgabe (tools/release/build_firmware.sh)
+/release/

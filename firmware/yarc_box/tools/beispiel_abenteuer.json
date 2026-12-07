@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "beispiel-2026-12",
+  "title": "Weihnachtsrallye",
+  "author": "YARC",
+  "created": "2026-11-30T10:00:00+01:00",
+  "settings": {
+    "maxAttemptsTotal": 20,
+    "skin": "treasure",
+    "language": "de",
+    "units": "metric",
+    "rescueCode": "2412",
+    "startCode": null,
+    "autoNext": true
+  },
+  "waypoints": [
+    {
+      "title": "Rathaus",
+      "lat": 50.93837,
+      "lon": 6.95932,
+      "radius": 40,
+      "maxAttempts": null,
+      "timeWindow": null,
+      "messages": {"start": "Wo regiert\ndie Stadt?", "reached": "Richtig!\nWeiter zum Fluss", "tooEarly": null, "tooLate": null},
+      "hint": {"text": "Nur in der App sichtbar"}
+    },
+    {
+      "title": "Rheinufer",
+      "lat": 50.93789,
+      "lon": 6.96420,
+      "radius": 50,
+      "maxAttempts": 5,
+      "timeWindow": {"from": "2026-12-24T14:00:00+01:00", "to": "2026-12-24T20:00:00+01:00"},
+      "messages": {"start": "Ans Wasser!\nab 14 Uhr", "reached": "", "tooEarly": "Noch zu früh,\nkomm später", "tooLate": null}
+    },
+    {
+      "title": "Schatz",
+      "lat": 50.94131,
+      "lon": 6.95831,
+      "radius": 30,
+      "maxAttempts": null,
+      "timeWindow": null,
+      "messages": {"start": "Fast geschafft:\nzurück zum Dom", "reached": "Frohe\nWeihnachten!", "tooEarly": null, "tooLate": null}
+    }
+  ],
+  "finale": {"message": "Nur in der App", "media": []}
+}

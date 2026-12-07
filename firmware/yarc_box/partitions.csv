@@ -1,0 +1,17 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# @file    partitions.csv
+# @brief   Partitionstabelle der YARC-Box (16 MB Flash), Firmware-Konzept 7.1.
+# @layer   Build
+# @license MIT, © 2026 yarc.de
+#
+# Belegt bis 0x830000, der Rest (~7,8 MB) bleibt Reserve.
+# App-Partitionen müssen auf 64 KB ausgerichtet sein (daher Lücke vor ota_0).
+# ─────────────────────────────────────────────────────────────────────────────
+# Name,     Typ,  Subtyp,   Offset,   Größe
+nvs,        data, nvs,      0x9000,   0x10000
+otadata,    data, ota,      0x19000,  0x2000
+phy_init,   data, phy,      0x1B000,  0x1000
+ota_0,      app,  ota_0,    0x20000,  0x300000
+ota_1,      app,  ota_1,    0x320000, 0x300000
+storage,    data, littlefs, 0x620000, 0x200000
+coredump,   data, coredump, 0x820000, 0x10000

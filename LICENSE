@@ -1,0 +1,24 @@
+YARC 2.0 – Copyright (c) 2026 yarc.de
+
+This repository uses two licenses:
+
+1. Software – MIT License (SPDX: MIT)
+   firmware/, hardware/tools/
+   Full text: LICENSES/MIT.txt
+
+2. Hardware – CERN Open Hardware Licence Version 2 – Permissive (SPDX: CERN-OHL-P-2.0)
+   hardware/ except hardware/tools/ (schematics, PCB layouts, manufacturing
+   data, docs), enclosure/ (printable enclosure)
+   Official text: https://ohwr.org/cern_ohl_p_v2.txt
+
+   Source location: https://github.com/yarc-de/YARC2
+
+Documentation (docs/, README files) is provided under the same terms as the
+part it describes; where unclear, CERN-OHL-P-2.0 applies.
+
+Third-party components keep their own licenses, e.g. the pixel fonts in
+firmware/yarc_box/fonts/ (Spleen: BSD-2-Clause, see fonts/LICENSE.spleen;
+X11 misc-fixed 5x8: public domain), the KiCad standard 3D models referenced
+by the board files (not included), ESP-IDF (Apache-2.0) and the
+LittleFS component joltwallet/littlefs (port: MIT, littlefs: BSD-3-Clause),
+which are not included here but fetched when building the firmware.

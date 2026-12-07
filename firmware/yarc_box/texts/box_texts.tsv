@@ -1,0 +1,65 @@
+# YARC 2.0 – Display-Texte der Box (Firmware-Konzept 5.1). Eine Quelle für App und Firmware.
+# Spalten durch TAB getrennt: Schlüssel, Art, de, en, fr, it, es
+# Art: game = Spieltext (Sprache des Abenteuers, auch in der App), system = Systemtext (Box-Sprache, nur Firmware)
+# Höchstens 16 Zeichen je Text (eine Zeile der großen Schrift), mit eingesetzten Werten (Breiten: tools/gen_texts.py, VALUE_WIDTH).
+# Platzhalter {0}, {1} … in allen Sprachen gleich.
+# Erzeugen: python3 tools/gen_texts.py [--dart <Pfad zu box_texts.dart>]
+key	kind	de	en	fr	it	es
+boxOpen	game	Box ist offen	Box is open	Boîte ouverte	Box aperta	Caja abierta
+waypoint	game	Wegpunkt {0}/{1}	Waypoint {0}/{1}	Étape {0}/{1}	Tappa {0}/{1}	Punto {0}/{1}
+noAttempts1	game	Keine Versuche	No attempts	Plus d'essais	Tentativi	Sin intentos
+noAttempts2	game	mehr übrig	left	restants	esauriti	restantes
+gpsBad	game	GPS zu ungenau	GPS inaccurate	GPS imprécis	GPS impreciso	GPS impreciso
+goOutside	game	Bitte ins Freie	Go outside	Allez dehors	Vai all'aperto	Sal al exterior
+noAttempt	game	kein Versuch	no attempt	ne compte pas	non conta	no cuenta
+tooLate	game	Zu spät!	Too late!	Trop tard !	Troppo tardi!	¡Muy tarde!
+timeWasUntil	game	Zeit war bis	Time was until	C'était jusqu'à	Era fino alle	Era hasta las
+rightPlace	game	Richtiger Ort!	Right place!	Bon endroit !	Posto giusto!	¡Lugar correcto!
+tooEarly	game	Aber zu früh.	But too early.	Mais trop tôt.	Ma troppo presto	Pero muy pronto.
+from	game	ab {0}	from {0}	dès {0}	dalle {0}	desde {0}
+until	game	bis {0}	until {0}	jusqu'à {0}	fino alle {0}	hasta {0}
+wellDone	game	** Geschafft! **	** Well done! **	** Bravo ! **	** Bravo! **	** ¡Bravo! **
+reached	game	** Erreicht! **	** Reached! **	** Atteint ! **	** Trovato! **	** ¡Logrado! **
+next	game	Weiter: WP {0}/{1}	Next: WP {0}/{1}	Suite : {0}/{1}	Prossima: {0}/{1}	Sigue: {0}/{1}
+attempts	game	Versuche: {0}	Attempts: {0}	Essais : {0}	Tentativi: {0}	Intentos: {0}
+distApprox	game	Noch ca. {0}	About {0}	Env. {0}	Circa {0}	Aprox. {0}
+dist	game	Noch {0}	{0} to go	Encore {0}	Ancora {0}	Faltan {0}
+oclock	game	{0} Uhr	{0}	{0}	{0}	{0}
+searching1	game	Suche	Searching	Recherche	Cerco	Buscando
+searching2	game	Satelliten ...	satellites ...	satellites ...	satelliti ...	satélites ...
+newHint	game	Neuer Hinweis!	New clue!	Nouvel indice !	Nuovo indizio!	¡Nueva pista!
+noGps	game	Kein GPS	No GPS	Pas de GPS	Nessun GPS	Sin GPS
+noAdventure1	system	Kein Abenteuer	No adventure	Pas d'aventure	Niente avventura	Sin aventura
+noAdventure2	system	geladen	loaded	chargée	caricata	cargada
+locked	system	Gesperrt	Locked	Bloquée	Bloccata	Bloqueada
+rescueCode	system	Rettungscode	Rescue code	Code de secours	Codice soccorso	Código rescate
+wrongCode	system	Falscher Code	Wrong code	Code incorrect	Codice errato	Código erróneo
+ownerOpened1	system	Vom Besitzer	Opened by	Ouverte par	Aperta dal	Abierta por el
+ownerOpened2	system	geöffnet	the owner	le propriétaire	proprietario	propietario
+lockIn1	system	Box verriegelt	Box locks	Verrouillage	Chiusura	Cierre
+lockIn2	system	in {0} s	in {0} s	dans {0} s	tra {0} s	en {0} s
+lockCancelled1	system	Verriegeln	Locking	Verrouillage	Chiusura	Cierre
+lockCancelled2	system	abgebrochen	cancelled	annulé	annullata	cancelado
+chargeFirst	system	Erst laden	Charge first	Charger d'abord	Prima caricare	Cargar primero
+batteryLow	system	Akku schwach	Battery low	Batterie faible	Batteria scarica	Batería baja
+batteryEmpty	system	Akku leer	Battery empty	Batterie vide	Batteria vuota	Batería vacía
+chargeUsb	system	Über USB laden	Charge via USB	Charger par USB	Carica via USB	Cargar por USB
+off	system	Aus	Off	Arrêt	Spento	Apagado
+idleOff	system	keine Bedienung	no activity	inactivité	inattività	inactividad
+holdToOff1	system	Halten ...	Hold ...	Maintenir ...	Tieni premuto	Mantener ...
+holdToOff2	system	zum Ausschalten	to switch off	pour éteindre	per spegnere	para apagar
+releaseToOff1	system	Loslassen	Release	Relâcher	Rilascia	Suelta
+releaseToOff2	system	= Ausschalten	= switch off	= éteindre	= spegnere	= apagar
+bleOn	system	Bluetooth an	Bluetooth on	Bluetooth actif	Bluetooth attivo	Bluetooth activo
+connected	system	Verbunden	Connected	Connecté	Connesso	Conectado
+noOwner	system	Kein Besitzer	No owner	Non appairée	Non associata	Sin propietario
+pin	system	PIN {0}	PIN {0}	PIN {0}	PIN {0}	PIN {0}
+simulation	system	SIMULATION	SIMULATION	SIMULATION	SIMULAZIONE	SIMULACIÓN
+servoAdjust	system	Servo einstellen	Servo setup	Réglage servo	Regola servo	Ajuste servo
+language	system	Deutsch	English	Français	Italiano	Español
+resetOwner	system	Besitzer löschen	Remove owner	Effacer proprio	Rimuovi propr.	Borrar dueño
+resetAll	system	Alles löschen	Factory reset	Tout effacer	Cancella tutto	Borrar todo
+resetCancel	system	Abbrechen	Cancel	Annuler	Annulla	Cancelar
+resetDone	system	Gelöscht	Deleted	Effacé	Cancellato	Borrado
+menuNext	system	BOOT = weiter	BOOT = next	BOOT = suivant	BOOT = avanti	BOOT = siguiente
+menuOk	system	Taster = OK	Button = OK	Bouton = OK	Tasto = OK	Botón = OK

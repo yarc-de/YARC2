@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "YARC")(type "KiCad")(uri "${KIPRJMOD}/lib/YARC.pretty")(options "")(descr "Projekt-Footprints YARC 2.0"))
+)

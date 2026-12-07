@@ -1,0 +1,17 @@
+# YARC 2.0 Platine: ESP32-S3-WROOM-1-N16R8 (16 MB Flash, 8 MB Octal-PSRAM)
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+
+# PSRAM (Octal). Speichertest aus, damit POWER_HOLD-Zeitfenster sicher reicht (Konzept Abschnitt 9)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_MEMTEST=n
+
+# Konsole über den nativen USB-Port (USB-Serial/JTAG an IO19/IO20)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# Brownout-Detektor bleibt aktiv
+CONFIG_ESP_BROWNOUT_DET=y
+
+CONFIG_FREERTOS_HZ=1000

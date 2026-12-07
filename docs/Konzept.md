@@ -148,7 +148,7 @@ GPIO 35–37 sind durch das Octal-PSRAM belegt. Die Strapping-Pins 0, 3, 45 und 
 
 ## 7. Gehäuse-Grobkonzept
 
-- **Maße außen:** 150 × 100 mm. Deckel ~32 mm hoch, Unterteil ~38 mm. Wandstärke 2,5 mm. Material PETG.
+- **Maße außen:** 150 × 100 mm. Deckel ~32 mm hoch, Unterteil ~38 mm. Wandstärke 2,5 mm. Material PLA oder PETG (empfohlen, wärmefester).
 - **Im Deckel** (von oben nach unten):
   - Displayfenster mit Rahmen, Ø16,2-mm-Bohrung für den Taster
   - GPS-Platine direkt unter der Deckeloberseite, Patch-Antenne nach oben
@@ -178,7 +178,7 @@ Dateien in `fusion/` (STL Stand 01.12.2026): `YARC2.0_Unterteil.stl`, `YARC2.0_D
 
 **Vor dem Druck nachmessen und Parameter anpassen:** Taster-Gewindelänge (Deckelstärke 2,5 mm), GPS-Modul-Lochabstand (angenommen 25 × 18).
 **Vorgemerkt (30.11.2026, nach Testdruck entscheiden):** Einschmelzmuttern Ruthex M3 × 5,7 brauchen ca. 6,7 mm Bohrtiefe, Dom (4 mm) + Deckelplatte (2,5 mm) sind nur 6,5 mm; bei `insert_t` = 6,0 bleiben 0,5 mm zur Oberseite, Domwand nur 1,5 mm. Varianten: (1) kurze M3-Einsätze ca. 4 mm, `insert_t` = 5; (2) Dome 0,7 mm höher und Ø 8, Platine 0,7 mm tiefer (Abstand tiefstes Bauteil zur Trennebene dann 1,9 statt 2,6 mm).
-**Druckempfehlung:** PETG, Unterteil mit dem Boden nach unten, Deckel mit der Deckelplatte nach unten, 3–4 Wandlinien, Stütze nur unter den Scharnierösen.
+**Druckempfehlung:** PETG (PLA geht auch, Prototyp ist aus PLA; wird aber ab ca. 55 °C weich), Unterteil mit dem Boden nach unten, Deckel mit der Deckelplatte nach unten, 3–4 Wandlinien, Stütze nur unter den Scharnierösen.
 
 ### 7b. Schieberiegel (Fusion, Stand 01.12.2026)
 

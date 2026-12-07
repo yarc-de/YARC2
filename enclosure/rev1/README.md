@@ -25,7 +25,7 @@ Außenmaße 150 × 100 × 70 mm, Deckel mit Scharnier. Der Servo schiebt über e
 
 Alle STL liegen in **Einbaulage** und müssen im Slicer zum Drucken gedreht werden.
 
-**Druck:** PETG, 3–4 Wandlinien. Unterteil mit dem Boden nach unten, Deckel mit der Deckelplatte nach unten, Stütze nur unter den Scharnierösen.
+**Druck:** PLA oder PETG, 3–4 Wandlinien. Der Prototyp ist aus PLA gedruckt. Empfohlen ist PETG, wenn die Box draußen in der Sonne oder im heißen Auto liegt: PLA wird ab etwa 55 °C weich. Unterteil mit dem Boden nach unten, Deckel mit der Deckelplatte nach unten, Stütze nur unter den Scharnierösen.
 
 **Zukaufteile:**
 - Servo SG90 (Kunststoffgetriebe reicht, der Riegel trägt die Last)
@@ -47,7 +47,7 @@ Outer size 150 × 100 × 70 mm, hinged lid. The servo drives a crank that slides
 
 Parts: base (`Unterteil`), lid (`Deckel`), cover plate (`Abdeckplatte`), bolt (`Riegelstange`), yoke (`Joch`), crank (`Kurbel`), hinge pin cap (`Stiftkappe`), button guard ring (`Tasterschutzring`). All STL files are in **assembly position**; rotate them in the slicer.
 
-**Printing:** PETG, 3–4 walls. Base bottom-down, lid top-plate-down, supports only under the hinge knuckles.
+**Printing:** PLA or PETG, 3–4 walls. The prototype is printed in PLA. PETG is recommended if the box sits outdoors in the sun or in a hot car: PLA softens at around 55 °C. Base bottom-down, lid top-plate-down, supports only under the hinge knuckles.
 
 **Hardware:** SG90 servo, steel pin Ø 3 × 120 mm for the hinge, 4 × M3 heat-set inserts (Ruthex) with M3 screws for the board, 6 × M2 self-tapping screws for the cover plate, 1 × M2 for the yoke, 2 small self-tapping screws for the servo horn, 4 × M2 self-tapping screws for the GPS module, 1.3" SH1106 I²C display, push button with LED ring (Ø 12 mm panel cut-out).
 

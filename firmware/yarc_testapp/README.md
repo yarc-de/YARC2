@@ -19,7 +19,6 @@ ESP-IDF v6.0.2, Ziel `esp32s3` (ESP32-S3-WROOM-1-N16R8). Pinbelegung zentral in 
 3. Akku einlegen oder nicht – mit JP3 versorgt USB die Platine auch ohne Akku.
 4. Optional vor dem ersten Stecken: 3,3 V an TP5 messen.
 5. **Nacharbeit Rev 1 (Pflicht für den Servo):**
-   - **R18** sauber verlöten. Bei der ersten Platine hatte er keinen Kontakt, das Gate von Q6 hing dadurch offen. Eingesetzt ist jetzt 47 kΩ.
    - **1 kΩ parallel zu C13.** Ohne ihn bleibt der Eingang des Wandlers bei abgeschalteten 5 V auf ca. 1,9 V. Mit angestecktem Servo läuft U6 dann in Stößen weiter, und das Display zeigt Pixelmüll.
    - Optional: 10–22 µF an TP5.
 

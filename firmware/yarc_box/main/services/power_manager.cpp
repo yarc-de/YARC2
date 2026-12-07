@@ -2,7 +2,7 @@
  * @file    power_manager.cpp
  * @brief   Abschaltautomatik und Akku-Zustand, siehe power_manager.hpp.
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "power_manager.hpp"
 

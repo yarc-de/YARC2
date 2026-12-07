@@ -2,7 +2,7 @@
  * @file    debug_console.cpp
  * @brief   Entwickler-Befehle über USB, siehe debug_console.hpp.
  * @layer   app
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "debug_console.hpp"
 

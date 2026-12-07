@@ -3,7 +3,7 @@
 # @brief   Grundeinstellungen der YARC-Box-Firmware. Die erzeugte `sdkconfig`
 #          wird nicht eingecheckt.
 # @layer   Build
-# @license MIT, © 2026 yarc.de
+# @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
 # ─────────────────────────────────────────────────────────────────────────────
 
 # Platine: ESP32-S3-WROOM-1-N16R8 (16 MB Flash, 8 MB Octal-PSRAM)

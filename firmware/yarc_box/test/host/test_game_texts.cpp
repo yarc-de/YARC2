@@ -2,7 +2,7 @@
  * @file    test_game_texts.cpp
  * @brief   Tests der Display-Zeilen (gleiche Zeilen wie die App).
  * @layer   Test (läuft auf dem Mac, nicht auf der Box)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "game_texts.hpp"
 #include "mini_test.hpp"

@@ -3,7 +3,7 @@
  * @brief   Protokoll der Messungen: Ringpuffer mit 200 Einträgen in einer Datei
  *          auf LittleFS (Firmware-Konzept 6.6, 7.2).
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Datei /data/log.bin: 16 Byte Kopf (Kennung, Version, Anfang, Anzahl), dann
  * 200 Plätze à 32 Byte. Je Eintrag wird der Platz und danach der Kopf

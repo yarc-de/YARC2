@@ -2,7 +2,7 @@
  * @file    test_geo_time.cpp
  * @brief   Tests für Entfernung, Mittelung und Kalenderrechnung.
  * @layer   Test (läuft auf dem Mac, nicht auf der Box)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "geo.hpp"
 #include "mini_test.hpp"

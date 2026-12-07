@@ -2,7 +2,7 @@
  * @file    event_queue.cpp
  * @brief   Ereignis-Queue des Ablauf-Tasks, siehe event_queue.hpp.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "event_queue.hpp"
 

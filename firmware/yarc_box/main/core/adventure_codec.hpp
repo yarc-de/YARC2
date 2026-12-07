@@ -3,7 +3,7 @@
  * @brief   Abenteuer als CBOR (Schlüssel wie das JSON der App) lesen und
  *          schreiben, mit Prüfung (BLE-Protokoll 5).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Die App wandelt ihr Abenteuer-JSON (model.dart, Adventure.toJson) direkt
  * nach CBOR. Was nur die App braucht (Karten, Medien, Finale, Skin) wird

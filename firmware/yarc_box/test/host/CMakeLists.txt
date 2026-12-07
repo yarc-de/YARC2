@@ -1,6 +1,6 @@
 # @file    CMakeLists.txt
 # @brief   Unit-Tests der Spiellogik (main/core) auf dem Mac, ohne ESP-IDF.
-# @license MIT, © 2026 yarc.de
+# @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
 #
 # Aufruf (aus firmware/yarc_box):
 #   cmake -S test/host -B build-host && cmake --build build-host && ctest --test-dir build-host --output-on-failure

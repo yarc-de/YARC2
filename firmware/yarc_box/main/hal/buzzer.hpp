@@ -3,7 +3,7 @@
  * @brief   Piezo BZ1 (IO14): Töne als feste Tonfolgen, ohne den Aufrufer zu
  *          blockieren.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Der Piezo (Murata PKMCS0909E4000) ist auf 4 kHz abgestimmt und dort am
  * lautesten, unter ca. 2 kHz wird er sehr leise. Die Lautstärke wird über das

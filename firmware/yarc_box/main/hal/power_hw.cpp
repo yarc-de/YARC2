@@ -2,7 +2,7 @@
  * @file    power_hw.cpp
  * @brief   Hardware der Stromversorgung, siehe power_hw.hpp.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Logik aus der Test-App (power.c), dort auf Rev 1 geprüft.
  */

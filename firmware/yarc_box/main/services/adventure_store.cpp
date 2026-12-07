@@ -2,7 +2,7 @@
  * @file    adventure_store.cpp
  * @brief   Aktives Abenteuer auf LittleFS, siehe adventure_store.hpp.
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "adventure_store.hpp"
 

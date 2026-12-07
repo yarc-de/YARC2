@@ -2,7 +2,7 @@
  * @file    nmea_parser.hpp
  * @brief   Auswertung der NMEA-Sätze des GPS-Moduls (NEO-6M o. ä.).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Zeichenweise füttern (UART-Bytes). Ausgewertet werden GGA (Position,
  * Satelliten, HDOP), RMC (Datum, Uhrzeit) und GSA (2D/3D). Talker beliebig

@@ -2,7 +2,7 @@
  * @file    ble_service.cpp
  * @brief   Bluetooth LE der Box (NimBLE), siehe ble_service.hpp.
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Aufbau nach dem ESP-IDF-Beispiel bleprph, mit diesen Abweichungen:
  * - Die Box zeigt eine zufällige PIN (nicht fest), Secure Connections mit MITM.

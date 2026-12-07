@@ -2,7 +2,7 @@
  * @file    game_state.hpp
  * @brief   Spielstand, der über das Ausschalten erhalten bleibt (Firmware-Konzept 3.1, 7.2).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Wird nach jedem gezählten Versuch und jedem Ereignis im NVS gespeichert
  * (Storage, Schritt 4). Nur einfache Felder, damit das Speichern als ein

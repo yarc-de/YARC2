@@ -4,7 +4,7 @@
 # @brief   Testwerkzeug für das Bluetooth-Protokoll der Box (docs/BLE-Protokoll.md),
 #          ersetzt die App, bis deren Seite steht (Schritt 5d).
 # @layer   Werkzeug (läuft auf dem Mac, nicht auf der Box)
-# @license MIT, © 2026 yarc.de
+# @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
 #
 # Einrichten (einmal, aus firmware/yarc_box):
 #   python3 -m venv tools/.venv && tools/.venv/bin/pip install bleak

@@ -2,7 +2,7 @@
  * @file    rescue_code_input.cpp
  * @brief   Eingabe des Rettungscodes, siehe rescue_code_input.hpp.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "rescue_code_input.hpp"
 

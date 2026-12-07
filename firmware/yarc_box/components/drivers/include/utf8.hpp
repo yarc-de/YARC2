@@ -2,7 +2,7 @@
  * @file    utf8.hpp
  * @brief   Minimaler UTF-8-Decoder für die Textausgabe auf dem Display.
  * @layer   drivers (nur Header, ohne ESP-IDF, auch auf dem Mac nutzbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #pragma once
 #include <cstddef>

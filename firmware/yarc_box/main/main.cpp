@@ -4,7 +4,7 @@
  *          anlegen und starten, dann den Ablauf-Task (BoxController) laufen
  *          lassen.
  * @layer   app
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Startreihenfolge ist wichtig: PowerHw::init() muss zuerst laufen, damit die
  * Box nach dem Loslassen des Haupttasters an bleibt (der Bootloader-Hook hat

@@ -2,7 +2,7 @@
  * @file    game_texts.cpp
  * @brief   Display-Zeilen zu Spielstand und Auswertung, siehe game_texts.hpp.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "game_texts.hpp"
 

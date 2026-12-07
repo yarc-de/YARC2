@@ -3,7 +3,7 @@
  * @brief   Minimaler Treiber für das 1,3"-OLED mit SH1106 (128 × 64, I²C):
  *          Framebuffer und Grafik-Grundelemente.
  * @layer   drivers (C, ESP-IDF)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Aus der Test-App übernommen (dort auf der Platine Rev 1 geprüft) und um
  * die Drehung um 180° ergänzt. Der Treiber heilt sich selbst: Schlägt eine

@@ -3,7 +3,7 @@
  * @brief   Parameter der Box (per App einstellbar) mit Standardwerten aus
  *          Firmware-Konzept 6 und BLE-Protokoll 4.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Es gibt genau ein Params-Objekt (main.cpp). BoxController und
  * LockController halten Verweise darauf, damit Änderungen per App überall

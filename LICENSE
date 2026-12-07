@@ -1,20 +1,30 @@
-YARC 2.0 – Copyright (c) 2026 yarc.de
+YARC 2.0 – Copyright (c) 2026 yarc.de (https://www.yarc.de)
 
-This repository uses two licenses:
+Required Notice: Copyright (c) 2026 yarc.de (https://www.yarc.de)
 
-1. Software – MIT License (SPDX: MIT)
+This repository is source-available for NONCOMMERCIAL use only.
+It is not open source in the OSI sense. It uses two licenses:
+
+1. Software – PolyForm Noncommercial License 1.0.0
+   (SPDX: PolyForm-Noncommercial-1.0.0)
    firmware/, hardware/tools/
-   Full text: LICENSES/MIT.txt
+   Full text: LICENSES/PolyForm-Noncommercial-1.0.0.md
 
-2. Hardware – CERN Open Hardware Licence Version 2 – Permissive (SPDX: CERN-OHL-P-2.0)
+2. Hardware, enclosure, documentation and images – Creative Commons
+   Attribution-NonCommercial-ShareAlike 4.0 International
+   (SPDX: CC-BY-NC-SA-4.0)
    hardware/ except hardware/tools/ (schematics, PCB layouts, manufacturing
-   data, docs), enclosure/ (printable enclosure)
-   Official text: https://ohwr.org/cern_ohl_p_v2.txt
+   data), enclosure/ (printable enclosure), docs/ (incl. photos), README files
+   Full text: LICENSES/CC-BY-NC-SA-4.0.txt
 
-   Source location: https://github.com/yarc-de/YARC2
+Allowed, for example: building a box for yourself, giving it away, use in
+schools, clubs and other noncommercial organisations, modifying and sharing
+your changes under the same terms.
+Not allowed without a separate license, for example: selling boxes, boards,
+kits, enclosures or firmware, or using the project in a commercial product
+or service.
 
-Documentation (docs/, README files) is provided under the same terms as the
-part it describes; where unclear, CERN-OHL-P-2.0 applies.
+Commercial licenses are available on request: https://www.yarc.de
 
 Third-party components keep their own licenses, e.g. the pixel fonts in
 firmware/yarc_box/fonts/ (Spleen: BSD-2-Clause, see fonts/LICENSE.spleen;

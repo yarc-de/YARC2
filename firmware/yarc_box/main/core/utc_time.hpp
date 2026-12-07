@@ -2,7 +2,7 @@
  * @file    utc_time.hpp
  * @brief   Zeitpunkte in UTC (Sekunden seit 1970) und Umrechnung in Datum/Uhrzeit.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Die Box hat keine gepufferte Uhr, die Zeit kommt als UTC aus dem GPS
  * (Firmware-Konzept 3.5). Für die Anzeige rechnet die Box mit dem UTC-Offset,

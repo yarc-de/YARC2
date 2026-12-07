@@ -2,7 +2,7 @@
  * @file    time_format.hpp
  * @brief   Zeitpunkte fürs Display (Zeitfenster), wie formatWhen in der App.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #pragma once
 #include <string>

@@ -4,7 +4,7 @@
 # @brief   Erzeugt aus den BDF-Schriften in fonts/ die C-Tabellen der Box
 #          (components/drivers/pixel_fonts.c).
 # @layer   Werkzeug (läuft auf dem Mac, nicht auf der Box)
-# @license MIT, © 2026 yarc.de
+# @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
 #
 # Aufruf (aus firmware/yarc_box):   python3 tools/gen_fonts.py
 #
@@ -69,7 +69,7 @@ def main():
         " * @file    pixel_fonts.c",
         " * @brief   Pixelschriften der Box. ERZEUGT von tools/gen_fonts.py – nicht von Hand ändern.",
         " * @layer   drivers (C, Daten)",
-        " * @license Code MIT, © 2026 yarc.de. Glyphen: siehe Kommentar je Schrift.",
+        " * @license Code PolyForm-Noncommercial-1.0.0, © 2026 yarc.de. Glyphen: siehe Kommentar je Schrift.",
         " */",
         '#include "pixel_font.h"',
         "",

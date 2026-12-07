@@ -2,7 +2,7 @@
  * @file    text_catalog.cpp
  * @brief   Zugriff auf die Display-Texte, siehe text_catalog.hpp.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "text_catalog.hpp"
 

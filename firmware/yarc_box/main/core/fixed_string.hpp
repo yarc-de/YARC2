@@ -2,7 +2,7 @@
  * @file    fixed_string.hpp
  * @brief   Zeichenkette mit fester Puffergröße (UTF-8), ohne Heap.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Für Texte des Abenteuers: Firmware-Konzept 1 verlangt im Betrieb keine
  * dynamischen Container. Zu lange Eingaben werden an einer UTF-8-Zeichengrenze

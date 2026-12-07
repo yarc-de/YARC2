@@ -2,7 +2,7 @@
  * @file    boot_button.cpp
  * @brief   BOOT-Taster, siehe boot_button.hpp.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "boot_button.hpp"
 

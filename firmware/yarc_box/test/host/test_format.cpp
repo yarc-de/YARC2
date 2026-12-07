@@ -2,7 +2,7 @@
  * @file    test_format.cpp
  * @brief   Tests für Entfernungsstufen, Zahlen- und Zeitformat (gleiche Werte wie die App).
  * @layer   Test (läuft auf dem Mac, nicht auf der Box)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "distance_format.hpp"
 #include "mini_test.hpp"

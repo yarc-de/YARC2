@@ -3,7 +3,7 @@
  * @brief   Bootloader-Hook: setzt POWER_HOLD (IO15) so früh wie möglich auf
  *          HIGH, damit die Box nach dem Loslassen des Haupttasters an bleibt.
  * @layer   drivers (Bootloader, läuft vor der App)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Ohne gesteckten Jumper JP3 hält nur C16 die Versorgung nach dem Loslassen
  * des Haupttasters ca. 1,2 s. Bootloader und App-Start dauern mit PSRAM-Init

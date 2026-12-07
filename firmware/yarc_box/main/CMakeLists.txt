@@ -1,6 +1,6 @@
 # @file    CMakeLists.txt
 # @brief   Komponente `main`: Schichten core, hal, services und app der Box-Firmware.
-# @license MIT, © 2026 yarc.de
+# @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
 idf_component_register(
     SRCS
         "main.cpp"

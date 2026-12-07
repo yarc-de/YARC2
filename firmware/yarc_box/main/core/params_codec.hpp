@@ -3,7 +3,7 @@
  * @brief   Parameter ↔ CBOR für getConfig/setConfig (BLE-Protokoll 4), mit
  *          Prüfung der Wertebereiche.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #pragma once
 #include <string>

@@ -2,7 +2,7 @@
  * @file    log_entry.cpp
  * @brief   Protokolleintrag und Ringpuffer, siehe log_entry.hpp.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "log_entry.hpp"
 

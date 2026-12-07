@@ -2,7 +2,7 @@
  * @file    test_params.cpp
  * @brief   Tests für Parameter ↔ CBOR (getConfig/setConfig).
  * @layer   Test (läuft auf dem Mac, nicht auf der Box)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include <cstring>
 #include <string>

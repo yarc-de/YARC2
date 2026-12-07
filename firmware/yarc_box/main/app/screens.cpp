@@ -2,7 +2,7 @@
  * @file    screens.cpp
  * @brief   Bildschirme der Box, siehe screens.hpp.
  * @layer   app
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "screens.hpp"
 

@@ -2,7 +2,7 @@
  * @file    test_support.hpp
  * @brief   Hilfen für die Tests: Testabenteuer und Positionen in bekanntem Abstand.
  * @layer   Test (läuft auf dem Mac, nicht auf der Box)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #pragma once
 #include "adventure.hpp"

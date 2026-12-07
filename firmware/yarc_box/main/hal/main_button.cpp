@@ -2,7 +2,7 @@
  * @file    main_button.cpp
  * @brief   Haupttaster, siehe main_button.hpp.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "main_button.hpp"
 

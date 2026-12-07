@@ -3,7 +3,7 @@
  * @brief   Hardware der Stromversorgung: Selbsthaltung, Spannungsmessung
  *          (VSYS, VBUS), Deep Sleep, Reset-Grund.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Keine Entscheidungen: Wann ausgeschaltet wird und welche Akku-Schwellen
  * gelten, legt der PowerManager (services) fest.

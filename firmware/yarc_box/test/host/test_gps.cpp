@@ -2,7 +2,7 @@
  * @file    test_gps.cpp
  * @brief   Tests für NMEA-Auswertung und Messung mit Mittelung.
  * @layer   Test (läuft auf dem Mac, nicht auf der Box)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include <string>
 

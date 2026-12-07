@@ -2,7 +2,7 @@
  * @file    debouncer.hpp
  * @brief   Entprellung eines Tasters per Abtastung (ohne Hardware-Bezug).
  * @layer   hal (reine Logik, auch auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #pragma once
 #include <cstdint>

@@ -2,7 +2,7 @@
  * @file    rescue_code_input.hpp
  * @brief   Eingabe des Rettungscodes mit dem Haupttaster (Firmware-Konzept 3.4).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Eine Ziffer = Anzahl kurzer Drücke (10 Drücke = „0“). Nach 1,5 s Pause gilt
  * die Ziffer als fertig. Ein langer Druck schließt die Eingabe ab.

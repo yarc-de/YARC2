@@ -2,7 +2,7 @@
  * @file    boot_button.hpp
  * @brief   BOOT-Taster SW2 (IO0) im laufenden Betrieb: kurz und 10 s halten.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * BOOT liegt auf der Platine und ist nur bei offener Box erreichbar. Er dient
  * deshalb als „Besitzer-Taste ohne Handy“: kurz = verriegeln (Schritt 4),

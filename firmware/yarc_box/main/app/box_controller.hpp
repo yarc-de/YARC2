@@ -3,7 +3,7 @@
  * @brief   Ablauf-Task der Box: liest die EventQueue und entscheidet alles
  *          (Spielablauf, Anzeige, Töne, LED, Ausschalten).
  * @layer   app
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Schritt 4: Spielablauf nach Firmware-Konzept 3.2 mit GPS-Messung (echt
  * oder simuliert), Tönen und LED, Spielstand im NVS, Protokoll auf LittleFS,

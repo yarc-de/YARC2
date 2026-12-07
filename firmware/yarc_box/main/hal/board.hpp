@@ -2,7 +2,7 @@
  * @file    board.hpp
  * @brief   Pinbelegung der Platine YARC 2.0 Rev 1 (ESP32-S3-WROOM-1-N16R8).
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Quelle: docs/Konzept.md Abschnitt 5 und Schaltplan. Alle HAL-Klassen
  * verwenden ausschließlich diese Definitionen. Der Bootloader-Hook

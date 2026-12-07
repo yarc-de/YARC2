@@ -3,7 +3,7 @@
  * @brief   OLED-Display der Box (SH1106, 128 × 64) als C++-Klasse über dem
  *          C-Treiber sh1106: I²C-Bus, Text, Fortschrittsbalken, Einstellungen.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Thread: nur Ablauf-Task (BoxController/Screens). Gezeichnet wird in einen
  * Framebuffer, sichtbar wird er erst mit flush().

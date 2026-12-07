@@ -2,7 +2,7 @@
 # @file    CMakeLists.txt
 # @brief   Projektdatei der YARC-Box-Firmware (ESP-IDF v6.0, ESP32-S3).
 # @layer   Build
-# @license MIT, © 2026 yarc.de
+# @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
 # ─────────────────────────────────────────────────────────────────────────────
 cmake_minimum_required(VERSION 3.22)
 

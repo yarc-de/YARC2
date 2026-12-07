@@ -2,7 +2,7 @@
  * @file    adventure_codec.cpp
  * @brief   Abenteuer ↔ CBOR, siehe adventure_codec.hpp.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "adventure_codec.hpp"
 

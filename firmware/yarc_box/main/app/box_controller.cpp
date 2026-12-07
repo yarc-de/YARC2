@@ -2,7 +2,7 @@
  * @file    box_controller.cpp
  * @brief   Ablauf-Task der Box, siehe box_controller.hpp.
  * @layer   app
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "box_controller.hpp"
 

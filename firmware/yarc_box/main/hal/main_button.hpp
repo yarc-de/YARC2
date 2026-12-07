@@ -3,7 +3,7 @@
  * @brief   Haupttaster (J3, IO16): Entprellung, kurz/lang, Druck vom
  *          Einschalten. Meldet Ereignisse an die EventQueue.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Hardware: Der Taster schaltet die Versorgung direkt ein und wird zusätzlich
  * über IO16 gelesen. Ausschalten darf die Firmware erst NACH dem Loslassen,

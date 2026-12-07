@@ -3,7 +3,7 @@
  * @brief   Abschaltautomatik und Akku-Zustand: Auto-Aus ohne Bedienung,
  *          Akku-Schwellen mit Hysterese, Ausschalten über die Selbsthaltung.
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Entscheidet nur. Was beim Ausschalten angezeigt oder gespielt wird, macht
  * der BoxController, bevor er shutdown() aufruft. Regeln aus

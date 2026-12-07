@@ -3,7 +3,7 @@
  * @brief   Spielregeln der YARC-Box: Auswertung einer Position gegen den
  *          aktiven Wegpunkt (Entfernung, Zeitfenster, Versuche).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Gleiche Regeln wie die App (game.dart, Game.press), damit App-Vorschau und
  * Box gleich entscheiden. Reihenfolge der Prüfungen: Architektur 2.2.

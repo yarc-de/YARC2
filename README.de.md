@@ -79,7 +79,13 @@ Schaltplan und Layout werden teilweise per Skript erzeugt (`hardware/tools/gen_y
 
 ## Lizenz
 
-- **Software** (`firmware/`, `hardware/tools/`): [MIT](LICENSES/MIT.txt)
-- **Hardware** (`hardware/`, `enclosure/`): [CERN-OHL-P-2.0](https://ohwr.org/cern_ohl_p_v2.txt)
+Nachbau und Weiterentwicklung sind ausdrücklich erwünscht, aber **nur nicht kommerziell**:
 
-© 2026 yarc.de. Einzelheiten in [LICENSE](LICENSE).
+- **Software** (`firmware/`, `hardware/tools/`): [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.md)
+- **Hardware, Gehäuse, Doku und Fotos** (`hardware/`, `enclosure/`, `docs/`): [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt)
+
+Erlaubt ist zum Beispiel: eine Box für sich selbst bauen, verschenken, in Schulen, Vereinen und anderen gemeinnützigen Einrichtungen einsetzen, verändern und die Änderungen unter denselben Bedingungen weitergeben. Nicht erlaubt ist ohne eigene Vereinbarung: Boxen, Platinen, Bausätze, Gehäuse oder Firmware zu verkaufen oder das Projekt in einem kommerziellen Produkt oder Angebot zu nutzen.
+
+**Kommerzielle Nutzung auf Anfrage:** Eine kommerzielle Lizenz ist möglich, Kontakt über [www.yarc.de](https://www.yarc.de).
+
+Bibliotheken und Schriften von anderen behalten ihre eigenen Lizenzen. © 2026 yarc.de. Einzelheiten in [LICENSE](LICENSE).

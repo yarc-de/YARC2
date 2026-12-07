@@ -3,7 +3,7 @@
  * @brief   Befehle über die USB-Konsole (idf.py monitor) zum Testen ohne
  *          Hinausgehen: simulierte Position, Uhrzeit, GPS-Qualität, Taster.
  * @layer   app
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Nur für die Entwicklung. Die Befehle laufen im Konsolen-Task und greifen
  * nur über thread-sichere Wege zu: Gps::sim*(), SimScript und Events in die

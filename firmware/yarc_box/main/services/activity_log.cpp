@@ -2,7 +2,7 @@
  * @file    activity_log.cpp
  * @brief   Protokoll auf LittleFS, siehe activity_log.hpp.
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "activity_log.hpp"
 

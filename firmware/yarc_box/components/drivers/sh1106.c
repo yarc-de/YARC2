@@ -2,7 +2,7 @@
  * @file    sh1106.c
  * @brief   Treiber für das 1,3"-OLED mit SH1106 (128 × 64, I²C), siehe sh1106.h.
  * @layer   drivers (C, ESP-IDF)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Übernommen aus der Test-App (ursprünglich aus dem Vorgänger blink_server)
  * und dort auf Rev 1 geprüft. Neu: Drehung um 180° (sh1106_set_rotated).

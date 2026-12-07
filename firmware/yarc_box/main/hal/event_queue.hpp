@@ -3,7 +3,7 @@
  * @brief   Ereignisse und Ereignis-Queue des Ablauf-Tasks (Architektur 2.5).
  * @layer   hal (unterste Schicht, die Ereignisse erzeugt; von allen
  *          höheren Schichten genutzt)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Alle Meldungen „nach oben“ (Taster, GPS, BLE, Timer) laufen als Event in
  * diese eine Queue. Nur der BoxController liest sie. Damit gibt es keine

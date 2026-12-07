@@ -2,7 +2,7 @@
  * @file    distance_format.hpp
  * @brief   Entfernungsstufen und Zahlenformat der Anzeige (App-Konzept 3.1).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Gleiche Stufen wie die App (distance.dart):
  * - metrisch: ab 2 km ganze km (ca.), 1–2 km mit einer Nachkommastelle (ca.), darunter m

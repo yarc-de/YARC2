@@ -2,7 +2,7 @@
  * @file    led_ring.hpp
  * @brief   LED-Ring des Haupttasters (IO21 über N-FET) mit Blinkmustern.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Muster nach Firmware-Konzept 6.4. Ein eigener esp_timer (20 ms) rechnet
  * die Helligkeit, damit „atmen“ auch dann gleichmäßig läuft, wenn der

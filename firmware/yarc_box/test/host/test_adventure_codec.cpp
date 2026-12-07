@@ -2,7 +2,7 @@
  * @file    test_adventure_codec.cpp
  * @brief   Tests für Abenteuer ↔ CBOR und ISO-Zeiten.
  * @layer   Test (läuft auf dem Mac, nicht auf der Box)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include <string>
 

@@ -3,7 +3,7 @@
  * @brief   Bluetooth LE der Box (NimBLE): Werbung, Koppeln mit PIN, Besitzer,
  *          GATT-Service mit request/event/bulk (BLE-Protokoll.md 1–2).
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Threads: NimBLE ruft seine Rückrufe im eigenen Host-Task auf. Dort wird
  * nichts ausgeführt: Eine Anfrage landet in einem Fach (höchstens eine), dazu

@@ -2,7 +2,7 @@
  * @file    test_adventure.hpp
  * @brief   Fest eingebautes Test-Abenteuer und Ablauf für das simulierte GPS.
  * @layer   app
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Bis Abenteuer per App übertragen werden (Schritt 5), spielt die Box dieses
  * Abenteuer. Das Skript liefert je Messung eine simulierte Position (und

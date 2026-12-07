@@ -3,7 +3,7 @@
  * @brief   Protokolleintrag (32 Byte) und Ringpuffer-Rechnung für 200 Einträge
  *          (Firmware-Konzept 6.6).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Das Format ist fest, weil es so in der Datei steht und später per Bluetooth
  * an die App geht (Aktivierungskarte). Alles little-endian (ESP32 und Mac).

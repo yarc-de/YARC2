@@ -2,7 +2,7 @@
  * @file    adventure.hpp
  * @brief   Das Abenteuer auf der Box: Einstellungen und Wegpunkte.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Entspricht dem JSON-Schema der App (model.dart), aber nur mit den Feldern,
  * die die Box braucht. Karten, Medien und Finale bleiben in der App.

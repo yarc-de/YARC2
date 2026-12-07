@@ -2,7 +2,7 @@
  * @file    led_ring.cpp
  * @brief   LED-Ring des Haupttasters, siehe led_ring.hpp.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "led_ring.hpp"
 

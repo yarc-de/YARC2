@@ -2,7 +2,7 @@
  * @file    mini_test.hpp
  * @brief   Kleinstes Testgerüst für die Mac-Tests (ohne Exceptions, ohne Abhängigkeiten).
  * @layer   Test (läuft auf dem Mac, nicht auf der Box)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * TEST(name) { … } legt einen Testfall an. CHECK(cond) und CHECK_EQ(a, b)
  * melden Fehler mit Datei und Zeile und laufen weiter. CHECK_NEAR für Kommazahlen.

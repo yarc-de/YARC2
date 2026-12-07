@@ -2,7 +2,7 @@
  * @file    test_rescue_code.cpp
  * @brief   Tests der Rettungscode-Eingabe per Tastendruck.
  * @layer   Test (läuft auf dem Mac, nicht auf der Box)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "mini_test.hpp"
 #include "rescue_code_input.hpp"

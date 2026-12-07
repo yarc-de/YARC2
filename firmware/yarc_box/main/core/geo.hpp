@@ -2,7 +2,7 @@
  * @file    geo.hpp
  * @brief   Geografische Punkte und Entfernung (Großkreis, Haversine).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #pragma once
 

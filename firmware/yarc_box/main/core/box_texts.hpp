@@ -3,7 +3,7 @@
  * @brief   Display-Texte der Box in 5 Sprachen. ERZEUGT von tools/gen_texts.py
  *          aus texts/box_texts.tsv – nicht von Hand ändern.
  * @layer   core (ohne ESP-IDF)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #pragma once
 #include <cstdint>

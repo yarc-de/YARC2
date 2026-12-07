@@ -3,7 +3,7 @@
  * @brief   Schloss der Box: Öffnen und Verriegeln mit dem Servo, Akkuprüfung,
  *          Schlossstatus im NVS (Firmware-Konzept 3.4, 4.2, 4.3, 6.3).
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Der Countdown vor dem Verriegeln gehört zum Ablauf (BoxController). Hier
  * nur die Bewegung und ihre Regeln:

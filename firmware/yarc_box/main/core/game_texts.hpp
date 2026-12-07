@@ -2,7 +2,7 @@
  * @file    game_texts.hpp
  * @brief   Display-Zeilen zu Spielstand und Auswertung (wie idleLines/press in der App).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Spieltexte erscheinen in der Sprache des Abenteuers (Firmware-Konzept 5.1).
  * Eine Zeile kann länger als 16 Zeichen sein (Zeitpunkte mit Datum). Das

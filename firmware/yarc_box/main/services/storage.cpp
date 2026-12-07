@@ -2,7 +2,7 @@
  * @file    storage.cpp
  * @brief   Parameter und Spielstand im NVS, siehe storage.hpp.
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "storage.hpp"
 

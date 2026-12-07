@@ -2,7 +2,7 @@
  * @file    test_main.cpp
  * @brief   Startet alle Mac-Tests der Spiellogik und meldet das Ergebnis.
  * @layer   Test (läuft auf dem Mac, nicht auf der Box)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "mini_test.hpp"
 

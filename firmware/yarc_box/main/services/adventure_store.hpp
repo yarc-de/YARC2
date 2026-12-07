@@ -2,7 +2,7 @@
  * @file    adventure_store.hpp
  * @brief   Das aktive Abenteuer als CBOR-Datei auf LittleFS (Firmware-Konzept 7.2).
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Datei /data/adv.cbor. Schreiben erst in /data/adv.tmp, dann umbenennen:
  * Bricht der Strom ab, bleibt das alte Abenteuer vollständig erhalten.

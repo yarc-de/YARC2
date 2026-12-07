@@ -1043,7 +1043,7 @@ sequenceDiagram
    * @brief   Spielregeln der YARC-Box: Auswertung einer Position gegen den
    *          aktiven Wegpunkt (Entfernung, Zeitfenster, Versuche).
    * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
-   * @license MIT, © 2026 yarc.de
+   * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
    */
   ```
 - **Jede Klasse und jede öffentliche Methode** mit Doxygen-Kommentar: Zweck, Parameter, Rückgabe, Nebenwirkungen (z. B. „schreibt NVS“, „blockiert 600 ms“), Thread (Ablauf-Task, GPS-Task, BLE-Task).

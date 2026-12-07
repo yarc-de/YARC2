@@ -3,7 +3,7 @@
  * @brief   Bluetooth-Teil des BoxControllers: Ein-/Ausschalten, Bildschirme,
  *          Befehle der App (BLE-Protokoll.md Abschnitt 3, Teil 5a).
  * @layer   app
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Eigene Datei, gehört aber zur Klasse BoxController: Befehle steuern den
  * Ablauf (Verriegeln, Öffnen) und laufen deshalb im Ablauf-Task. Das ist der

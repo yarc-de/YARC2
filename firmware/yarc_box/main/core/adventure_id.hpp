@@ -3,7 +3,7 @@
  * @brief   Kennung eines Abenteuers (CRC32), um gespeicherten Spielstand und
  *          Abenteuer zusammenzuhalten.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Gehört ein gespeicherter Spielstand zu einem anderen Abenteuer (neu
  * übertragen oder Firmware mit anderem Test-Abenteuer), beginnt das Spiel

@@ -2,7 +2,7 @@
  * @file    pixel_font.c
  * @brief   Suche einer Glyphe in einer Pixelschrift, siehe pixel_font.h.
  * @layer   drivers (C, ohne Hardware)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "pixel_font.h"
 

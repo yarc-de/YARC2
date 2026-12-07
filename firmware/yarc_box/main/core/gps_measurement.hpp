@@ -3,7 +3,7 @@
  * @brief   Eine Messung nach dem Tastendruck: auf gute Qualität warten,
  *          dann mehrere Positionen mitteln (Firmware-Konzept 6.2, 3.2).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Zeit kommt als Parameter (ms seit Start), damit die Klasse ohne Zeitgeber
  * testbar ist.

@@ -3,7 +3,7 @@
  * @brief   GPS-Modul an J5 (UART1) oder simuliertes GPS, meldet jede Sekunde
  *          einen Fix als Event.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Ein Task liest die NMEA-Daten (NmeaParser) und reiht nach jedem GGA-Satz
  * `GpsUpdate` ein. In der Simulation (Schritt 4a, später auch für die

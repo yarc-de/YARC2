@@ -3,7 +3,7 @@
  * @brief   Kleines CBOR (RFC 8949) zum Schreiben und Lesen der Bluetooth-
  *          Nachrichten und des Abenteuers (BLE-Protokoll.md).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Unterstützt: Ganzzahlen, Byte-Strings, Texte, Arrays, Maps, false/true/null,
  * Kommazahlen (lesen: Half, Single, Double; schreiben: Double). Nur Elemente

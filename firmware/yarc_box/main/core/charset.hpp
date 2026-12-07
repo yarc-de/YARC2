@@ -2,7 +2,7 @@
  * @file    charset.hpp
  * @brief   Zeichenvorrat der Box-Schriften (gleich wie tools/gen_fonts.py, CHARSET).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #pragma once
 #include <cstdint>

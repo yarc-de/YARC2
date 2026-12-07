@@ -2,7 +2,7 @@
  * @file    utc_time.cpp
  * @brief   Kalenderrechnung, siehe utc_time.hpp.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Algorithmen „days_from_civil“ und „civil_from_days“ nach Howard Hinnant
  * (gemeinfrei beschrieben), ohne Bibliotheksfunktionen wie timegm, die es

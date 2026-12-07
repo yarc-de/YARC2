@@ -2,7 +2,7 @@
  * @file    storage.hpp
  * @brief   Parameter und Spielstand im NVS (Firmware-Konzept 7.2).
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Namensraum „yarc“, je ein Blob für Parameter und Spielstand. Jeder Blob
  * beginnt mit einer Formatversion: Passt sie nicht (neue Firmware mit

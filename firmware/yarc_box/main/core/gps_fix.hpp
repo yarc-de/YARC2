@@ -2,7 +2,7 @@
  * @file    gps_fix.hpp
  * @brief   Eine GPS-Position mit Qualitätsangaben (Ergebnis je Sekunde).
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #pragma once
 #include <cstdint>

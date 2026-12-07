@@ -2,7 +2,7 @@
  * @file    pixel_font.h
  * @brief   Datenformat der Pixelschriften und Suche einer Glyphe.
  * @layer   drivers (C, ohne Hardware)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Die Tabellen erzeugt tools/gen_fonts.py aus den BDF-Quellen in fonts/
  * (pixel_fonts.c). Firmware-Konzept 5.2.

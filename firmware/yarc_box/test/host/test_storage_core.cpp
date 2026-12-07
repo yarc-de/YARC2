@@ -2,7 +2,7 @@
  * @file    test_storage_core.cpp
  * @brief   Tests für Abenteuer-Kennung, Protokolleintrag und Ringpuffer.
  * @layer   Test (läuft auf dem Mac, nicht auf der Box)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "adventure_id.hpp"
 #include "log_entry.hpp"

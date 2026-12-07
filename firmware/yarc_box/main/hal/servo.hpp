@@ -3,7 +3,7 @@
  * @brief   Servo des Schlosses an J2 (MG90S o. ä.): 5-V-Boost schalten, Puls
  *          gleichmäßig verfahren, Spannung überwachen.
  * @layer   hal
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Ablauf je Bewegung (Firmware-Konzept 6.3, angepasst 04.12.2026):
  * 5 V ein → 100 ms warten (Rev 1: der Boost braucht ca. 50 ms bis 5 V) →

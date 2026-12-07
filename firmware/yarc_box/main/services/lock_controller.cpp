@@ -2,7 +2,7 @@
  * @file    lock_controller.cpp
  * @brief   Schloss der Box, siehe lock_controller.hpp.
  * @layer   services
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "lock_controller.hpp"
 

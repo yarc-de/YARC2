@@ -2,7 +2,7 @@
  * @file    screens.hpp
  * @brief   Bildschirme der Box: setzt Inhalte in Display-Aufrufe um.
  * @layer   app
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  *
  * Systemtexte kommen aus dem TextCatalog in der Box-Sprache (setLang).
  * Service- und Status-Texte bleiben Deutsch, sie sind für Besitzer und

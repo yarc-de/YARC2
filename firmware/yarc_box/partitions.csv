@@ -2,7 +2,7 @@
 # @file    partitions.csv
 # @brief   Partitionstabelle der YARC-Box (16 MB Flash), Firmware-Konzept 7.1.
 # @layer   Build
-# @license MIT, © 2026 yarc.de
+# @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
 #
 # Belegt bis 0x830000, der Rest (~7,8 MB) bleibt Reserve.
 # App-Partitionen müssen auf 64 KB ausgerichtet sein (daher Lücke vor ota_0).

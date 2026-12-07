@@ -2,7 +2,7 @@
  * @file    game_engine.cpp
  * @brief   Spielregeln der YARC-Box, siehe game_engine.hpp.
  * @layer   core (ohne ESP-IDF, auf dem Mac testbar)
- * @license MIT, © 2026 yarc.de
+ * @license PolyForm-Noncommercial-1.0.0, © 2026 yarc.de
  */
 #include "game_engine.hpp"
 

@@ -2,7 +2,7 @@
  * @file    pixel_fonts.c
  * @brief   Pixelschriften der Box. ERZEUGT von tools/gen_fonts.py – nicht von Hand ändern.
  * @layer   drivers (C, Daten)
- * @license Code MIT, © 2026 yarc.de. Glyphen: siehe Kommentar je Schrift.
+ * @license Code PolyForm-Noncommercial-1.0.0, © 2026 yarc.de. Glyphen: siehe Kommentar je Schrift.
  */
 #include "pixel_font.h"
 

@@ -37,8 +37,6 @@ Alle STL liegen in **Einbaulage** und müssen im Slicer zum Drucken gedreht werd
 
 **Montage des Riegels:** Servo mit Kurbel einbauen, Kurbel auf 90° stellen (Zapfen nach hinten), Riegelstange von rechts durch beide Führungen schieben, Joch von unten aufsetzen (der Zapfen taucht in den Schlitz), mit M2 verschrauben.
 
-**Notöffnung:** Büroklammer ins Notloch rechts am Scharnier, Stift nach links herausdrücken (die Kappe springt ab), Deckel an der Scharnierseite abheben.
-
 Einzelheiten und Maße: [`docs/Konzept.md`](../../docs/Konzept.md), Abschnitte 7a und 7b.
 
 ## English
@@ -54,7 +52,5 @@ Parts: base (`Unterteil`), lid (`Deckel`), cover plate (`Abdeckplatte`), bolt (`
 **Hardware:** SG90 servo, steel pin Ø 3 × 120 mm for the hinge, 4 × M3 heat-set inserts (Ruthex) with M3 screws for the board, 6 × M2 self-tapping screws for the cover plate, 1 × M2 for the yoke, 2 small self-tapping screws for the servo horn, 4 × M2 self-tapping screws for the GPS module, 1.3" SH1106 I²C display, push button with LED ring (Ø 12 mm panel cut-out).
 
 **Bolt assembly:** mount servo and crank, turn the crank to 90° (pin towards the back), slide the bolt in from the right through both guides, fit the yoke from below so the pin enters its slot, fix with an M2 screw.
-
-**Emergency opening:** push a paper clip into the small hole at the right end of the hinge, push the pin out to the left (the cap pops off), lift the lid at the hinge side.
 
 Details (German): [`docs/Konzept.md`](../../docs/Konzept.md), sections 7a and 7b.

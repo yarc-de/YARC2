@@ -17,11 +17,10 @@ Stand der gefertigten und getesteten Platine Rev 1 (12.11.2026). Dieser Ordner i
 
 **Eckdaten:** 100 × 70 mm, 2 Lagen, ESP32-S3-WROOM-1-N16R8, 18650-Akku mit TP4056/DW01A, Selbsthaltung über den Haupttaster, 1,3"-OLED SH1106, Piezo, Servo über eigenen 5-V-Wandler (LMR62421), GPS extern über UART.
 
-**Unterschied zur gefertigten Platine:** Im Bestückungsdruck der Unterseite steht „© 2026 yarc.de“. Alle anderen Lagen sind identisch mit den gefertigten Daten. Das 3D-Modell des Akkuhalters ist nicht enthalten (Herstellermodell).
+Das 3D-Modell des Akkuhalters ist nicht enthalten (Herstellermodell).
 
 ### Bekannte Schwächen und Nacharbeit
 
-- **R18 sauber verlöten**, sonst hängt das Gate von Q6 offen. Bewährt: 47 kΩ.
 - **1 kΩ parallel zu C13.** Ohne ihn bleibt der Wandlereingang bei abgeschalteten 5 V auf ca. 1,9 V, U6 läuft mit angestecktem Servo in Stößen weiter, und das Display zeigt Pixelmüll.
 - **22 µF (1206) zusätzlich am Ausgang des LDO** (Rev 2 hat ihn als C25 fest).
 - **Servo stört Display und USB:** Der Schaltknoten des 5-V-Wandlers liegt im Layout neben I²C und Display-Versorgung. Die Firmware schaltet die 5 V nur während der Bewegung ein und startet das Display danach neu. Die USB-Verbindung kann beim Fahren abbrechen (nach Neustecken wieder da). Rev 2 hat keinen 5-V-Wandler mehr.
@@ -36,10 +35,9 @@ Board rev 1 as manufactured and tested (12 Nov 2026). This folder is frozen; dev
 
 **Key data:** 100 × 70 mm, 2 layers, ESP32-S3-WROOM-1-N16R8, 18650 cell with TP4056/DW01A, soft power latch via the main button, 1.3" SH1106 OLED, piezo, servo powered by its own 5 V boost (LMR62421), external GPS via UART.
 
-**Difference from the manufactured board:** the bottom silkscreen reads "© 2026 yarc.de". All other layers are identical to the production data. The battery holder 3D model is not included (manufacturer model).
+The battery holder 3D model is not included (manufacturer model).
 
 **Known issues and rework:**
-- Solder R18 properly (47 kΩ works), otherwise the gate of Q6 floats.
 - Add 1 kΩ in parallel to C13, otherwise the boost keeps pulsing with the servo connected and the display shows garbage.
 - Add 22 µF (1206) at the LDO output.
 - The boost converter disturbs I²C and USB while the servo moves (layout). The firmware powers 5 V only during movement and re-initialises the display afterwards. Rev 2 drops the boost converter.

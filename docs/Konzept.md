@@ -13,7 +13,7 @@ Status: **Konzept freigegeben, Schaltplan v0.1 erstellt** (`hardware/kicad/`, PD
 | Akku | 1× 18650 Li-Ion |
 | Schloss | Servo (MG90S) mit Schaltwandler 5 V, nur zum Stellen eingeschaltet |
 | Gehäuse | 150 × 100 × 70 mm (B/T/H), Klappdeckel, alle Komponenten im Deckel, nicht wasserdicht |
-| Notöffnung | Ja, über verdeckten Scharnierstift (siehe Abschnitt 7) |
+| Notöffnung | Ja, über verdeckten Scharnierstift (siehe Abschnitt 7). **Mit dem Schieberiegel (7b) funktioniert das nicht** (07.12.2026) |
 | Ein- und Ausgaben | Taster mit LED-Ring, Piezo, OLED. **Kein** Reed-Kontakt |
 | Lade-LEDs | 2 LEDs (lädt / voll) direkt neben der USB-C-Buchse |
 | Firmware | ESP32-S3, Arduino/PlatformIO (wird separat entwickelt) |
@@ -172,7 +172,7 @@ Dateien in `fusion/` (STL Stand 01.12.2026): `YARC2.0_Unterteil.stl`, `YARC2.0_D
 | Abdeckplatte | Eigenes Teil (02.12.2026), 1,5 mm (Parameter `abdeck_t`), Z 38,6–40,1, X/Y 4,7–145,3 × 4,7–95,3 (0,4 frei zum Zentrierrand). Vorne Aussparung X 38–99, Y bis 28 für Riegel, Führungen, Joch und Servo. Deckt Platine, Akku, Display, Taster und GPS ab; der Akkuhalter liegt 0,5 mm darüber. 6 × M2-Blechschraube (Ø 2,4 in der Platte) in Wandlaschen mit 45°-Schräge (druckbar ohne Stütze, Bohrung Ø 1,6 × 4,5) bei (8; 9), (8; 91), (142; 9), (142; 91), (104; 8), (75; 92). Servokabel läuft oberhalb der Platte |
 | Deckel links | Displayfenster 33 × 19 mm (= schwarze Fläche, gemessen 30.11.2026), Y 69,2–88,2: 1 mm Richtung Scharnier gegenüber dem Erstentwurf (Testdruck 03.12.2026: bei Y 67,2 war unten der Glasrand zu sehen), die Fassung blieb, außen 1 mm Fase gegen Schatten. Das Modul (35,4 × 33,4, Glas 23,2 hoch) liegt mit dem Glas an der Deckelinnenseite, der Glasstreifen am Flexkabel bleibt verdeckt. Stiftleiste zum Scharnier (+Y), schwarze Fläche beginnt 6,5 mm nach der Stiftleisten-Kante. 4 Eckwinkel, innen 35,8 × 33,8 (Fixierung: Klebepad/Heißkleber). Taster Ø 12 mm. GPS: 4 Dome Ø 5, 7 mm hoch, Lochabstand 25 (X) × 18 (Y) mm um (24,5; 17), Ø 1,8 für M2-Blechschrauben. Modul 31 × 24 mm (lange Seite entlang X, belegt X 9–40, Y 5–29), Ecklöcher Ø 3, Lochmitte ca. 3 mm vom Rand (Stand 01.12.2026) |
 | Scharnier | 5 Ösen Ø 8 mm (3 am Unterteil, 2 am Deckel), Stahlstift Ø 3 × 120 mm in Bohrung Ø 3,2. Links Senkung Ø 5 für die Presskappe, rechts blind mit Ø 1,5-mm-Notloch |
-| Notöffnung | Büroklammer ins Notloch rechts → Stift nach links herausdrücken (Kappe springt ab) → Deckel an der Scharnierseite abheben |
+| Notöffnung | ~~Büroklammer ins Notloch rechts → Stift nach links herausdrücken (Kappe springt ab) → Deckel an der Scharnierseite abheben~~ **Funktioniert mit dem Schieberiegel (7b) nicht** (07.12.2026) |
 | Riegel | Seit 30.11.2026 Schieberiegel mit Kurbelschleife, siehe 7b |
 | Prüfung | Fusion-Kollisionsanalyse ohne Durchdringungen zwischen Gehäuse, Riegel und Platine |
 

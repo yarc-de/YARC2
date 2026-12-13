@@ -37,7 +37,7 @@ This repository contains everything needed to build one: schematic and PCB, manu
 | [`enclosure/rev1/`](enclosure/rev1) | Enclosure for rev 1: STL print files, hardware, assembly |
 | [`firmware/yarc_box/`](firmware/yarc_box) | Box firmware (ESP-IDF, C++) |
 | [`firmware/yarc_testapp/`](firmware/yarc_testapp) | Bring-up test app for the board |
-| [`docs/`](docs) | Hardware concept, firmware concept, architecture, [BLE protocol](docs/BLE-Protokoll.md) |
+| [`docs/`](docs) | Hardware concept, firmware concept, architecture, [BLE protocol](docs/BLE-Protokoll.md), [pin assignment](docs/Pinbelegung.md#english) |
 
 The detailed documentation is written in German. The READMEs of the board, the enclosure and this overview are bilingual.
 
@@ -70,6 +70,10 @@ idf.py -p /dev/cu.usbmodem101 flash monitor
 ```
 
 For a new board, flash the [test app](firmware/yarc_testapp/README.md) first; it also covers jumpers and rework.
+
+## Your own hardware
+
+In theory the firmware runs on any suitable ESP32-S3 with the matching peripherals, for example on an ESP32-S3-DevKitC-1-N16R8 dev board. Which pin does what and which extra circuitry is needed is described in [`docs/Pinbelegung.md`](docs/Pinbelegung.md#english).
 
 ## Write your own app
 

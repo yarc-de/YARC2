@@ -37,7 +37,7 @@ Dieses Repository enthält alles für den Nachbau: Schaltung und Platine, Fertig
 | [`enclosure/rev1/`](enclosure/rev1) | Gehäuse für Rev 1: STL-Druckdateien, Zukaufteile, Montage |
 | [`firmware/yarc_box/`](firmware/yarc_box) | Box-Firmware (ESP-IDF, C++) |
 | [`firmware/yarc_testapp/`](firmware/yarc_testapp) | Test-App für die Inbetriebnahme der Platine |
-| [`docs/`](docs) | [Hardware-Konzept](docs/Konzept.md), [Firmware-Konzept](docs/Firmware-Konzept.md), [Architektur](docs/Architektur.md), [BLE-Protokoll](docs/BLE-Protokoll.md) |
+| [`docs/`](docs) | [Hardware-Konzept](docs/Konzept.md), [Firmware-Konzept](docs/Firmware-Konzept.md), [Architektur](docs/Architektur.md), [BLE-Protokoll](docs/BLE-Protokoll.md), [Pinbelegung](docs/Pinbelegung.md) |
 
 ## Hardware Rev 1 auf einen Blick
 
@@ -68,6 +68,10 @@ idf.py -p /dev/cu.usbmodem101 flash monitor
 ```
 
 Für eine neue Platine zuerst die [Test-App](firmware/yarc_testapp/README.md) aufspielen; dort stehen auch Jumper und Nacharbeit.
+
+## Eigene Hardware
+
+Die Firmware läuft theoretisch auf jedem passenden ESP32-S3 mit der entsprechenden Peripherie, zum Beispiel auf einem Entwicklungsboard ESP32-S3-DevKitC-1-N16R8. Welcher Pin welche Aufgabe hat und welche Zusatzbeschaltung nötig ist, steht in [`docs/Pinbelegung.md`](docs/Pinbelegung.md).
 
 ## Eigene App
 

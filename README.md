@@ -8,7 +8,7 @@ This repository contains everything needed to build one: schematic and PCB, manu
 
 **Website:** [www.yarc.de](https://www.yarc.de/en/) · [The box](https://www.yarc.de/en/box/) · [The app](https://www.yarc.de/en/app/)
 
-**YARC app:** free on the [App Store](https://apps.apple.com/app/id6836803064) for iPhone and iPad. The Android version on Google Play is coming soon.
+**YARC app:** free on the [App Store](https://apps.apple.com/app/id6836803064) for iPhone and iPad and on [Google Play](https://play.google.com/store/apps/details?id=de.yarc.yarc) for Android.
 
 ![YARC box](docs/fotos/box-1-schraeg-vorn.jpg)
 

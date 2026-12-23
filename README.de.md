@@ -8,7 +8,7 @@ Dieses Repository enthält alles für den Nachbau: Schaltung und Platine, Fertig
 
 **Website:** [www.yarc.de](https://www.yarc.de) · [Die Box](https://www.yarc.de/box/) · [Die App](https://www.yarc.de/app/)
 
-**App YARC:** kostenlos im [App Store](https://apps.apple.com/app/id6836803064) für iPhone und iPad. Die Android-Version bei Google Play folgt.
+**App YARC:** kostenlos im [App Store](https://apps.apple.com/app/id6836803064) für iPhone und iPad und bei [Google Play](https://play.google.com/store/apps/details?id=de.yarc.yarc) für Android.
 
 ![YARC-Box](docs/fotos/box-1-schraeg-vorn.jpg)
 

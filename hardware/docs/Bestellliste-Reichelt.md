@@ -23,7 +23,7 @@ Servo MG90S: Gegenstück nicht nötig (Originalstecker passt auf J2).
 
 | Teil | je Box | Bestellen | Reichelt | Hinweis |
 |---|---|---|---|---|
-| Vandalismus-Taster 16 mm, Schließer, LED grün, IP65 | 1 | 4 | `VS GQ16F-GN` | vorher LED-Spannung im Datenblatt prüfen |
+| Taster mit LED-Ring, Schließer, Einbau Ø 12 mm | 1 | 4 | nicht bei Reichelt: [Amazon B09Q8F5JR3](https://www.amazon.de/dp/B09Q8F5JR3) | R25 (100 Ω) an die LED-Spannung der gekauften Ausführung anpassen |
 | 18650-Halter MPD BH-18650-PC | 1 | 4 | `HALTER MPD6` | |
 | Akku 18650 Li-Ion, ungeschützt, ≥ 3000 mAh (z. B. Samsung 35E) | 1 | 4 | Suchbegriff „18650 35E“ | ungeschützt, Schutz sitzt auf der Platine |
 

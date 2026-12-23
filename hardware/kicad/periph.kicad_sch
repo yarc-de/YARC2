@@ -4073,7 +4073,7 @@
 		)
 		(uuid "00b7cc7b-280c-4e05-88d5-901f38ca7f69")
 	)
-	(text "Taster (16 mm, LED-Ring) + Display"
+	(text "Taster (12 mm, LED-Ring) + Display"
 		(exclude_from_sim no)
 		(at 13.97 143.51 0)
 		(effects
@@ -9722,7 +9722,7 @@
 				)
 			)
 		)
-		(property "Bezug" "Reichelt VS GQ16F-GN"
+		(property "Bezug" "Amazon B09Q8F5JR3"
 			(at 40.64 175.26 0)
 			(show_name no)
 			(do_not_autoplace no)

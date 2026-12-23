@@ -296,11 +296,11 @@ R(pe, "R23", "1k", 386.08, 71.12, "SYS_SW", "PIEZO_D")
 NMOS(pe, "Q8", 337.82, 116.84, "PIEZO", "PIEZO_D", "GND")
 R(pe, "R24", "100k", 312.42, 116.84, "PIEZO", "GND")
 
-pe.box(12.7, 139.7, 200.66, 281.94, "Taster (16 mm, LED-Ring) + Display")
+pe.box(12.7, 139.7, 200.66, 281.94, "Taster (12 mm, LED-Ring) + Display")
 pe.add("Connector_Generic:Conn_01x04", "J3", "Taster", 40.64, 175.26,
        nets={"1": "BTN", "2": "GND", "3": "BTN_LED_A", "4": "BTN_LED_K"},
        fp="Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-       fields={"Hinweis": "1=Taster 2=GND 3=LED+ 4=LED-", "Bezug": "Reichelt VS GQ16F-GN"})
+       fields={"Hinweis": "1=Taster 2=GND 3=LED+ 4=LED-", "Bezug": "Amazon B09Q8F5JR3"})
 R(pe, "R25", "100", 78.74, 165.1, "SYS_SW", "BTN_LED_A",
   mpn="Wert an LED-Spannung des Tasters anpassen")
 NMOS(pe, "Q9", 104.14, 190.5, "BTN_LED", "BTN_LED_K", "GND")

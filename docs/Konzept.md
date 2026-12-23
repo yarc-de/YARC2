@@ -76,7 +76,7 @@ Preise brutto, Stand 12.11.2026. Bei den DigiKey-Teilen sind die Bestellnummern 
 | 9a | RESET/BOOT-Taster | C&K PTS810 SJM 250 SMTR LFS | SMD 4,2 × 3,2 | DigiKey | 2 × 0,30 |
 | 10 | Display | 1,3" OLED SH1106 I²C, weiß | Modul | Reichelt `DEBO OLED2 1.3` | 10,50 |
 | 11 | GPS (Empfehlung) | Quectel L86-M33, Patch-Antenne integriert | LCC 18,4 mm, handlötbar | Reichelt `QTL L86-M33` | 14,75 |
-| 12 | Taster | Vandalismus-Taster 16 mm, Schließer, LED grün, IP65 | Einbau Ø16,2 | Reichelt `VS GQ16F-GN` | 10,60 |
+| 12 | Taster | Taster mit LED-Ring, Schließer | Einbau Ø 12 mm | [Amazon B09Q8F5JR3](https://www.amazon.de/dp/B09Q8F5JR3) | – |
 | 13 | Servo | MG90S, Metallgetriebe | – | Welectron (Waveshare 15024) / BerryBase | 3,50 |
 | 14 | Piezo | Murata PKMCS0909E4000-R1 (SMD 9 × 9 mm) | SMD | DigiKey | 1,50 |
 | 15 | Steckverbinder | JST-PH 2,0 mm (Servo 3-pol., GPS 6-pol., Taster 4-pol.), Stiftleiste OLED 4-pol. | THT | Reichelt / DigiKey | 3,00 |
@@ -87,7 +87,7 @@ Preise brutto, Stand 12.11.2026. Bei den DigiKey-Teilen sind die Bestellnummern 
 **Summe Bauteile ≈ 75 €** pro Gerät, ohne Platinen, Filament und Schrauben.
 
 Noch zu klären, bevor wir bestellen:
-- **Taster `VS GQ16F-GN`:** LED-Spannung laut Datenblatt prüfen. Bei 12-V-LED trotzdem verwendbar, dann nur gedimmt oder ohne Beleuchtung.
+- **Taster (Amazon B09Q8F5JR3):** LED-Spannung der gekauften Ausführung prüfen. Bei 12-V-LED trotzdem verwendbar, dann nur gedimmt oder ohne Beleuchtung.
 - **OLED `DEBO OLED2 1.3`:** Pinreihenfolge (VCC/GND vertauscht bei manchen Modulen). Auf der Platine kommen Lötbrücken hin, damit beide Varianten passen.
 - **AP9101C:** Genaue Bestellvariante (Spannungsschwellen) wird beim Schaltplan festgelegt.
 
@@ -248,7 +248,7 @@ Daraus folgt: Servo-Blockade **und** WLAN-Sendebetrieb gleichzeitig liegen an de
 ## 10. Offene Punkte
 
 - **AP9101C ist bei Diodes als NRND gekennzeichnet** (lieferbar, aber nicht für Neuentwicklungen empfohlen). Für den Prototyp ist er okay. Vor der Kleinserie muss ein Nachfolger her, und die Bestellvariante mit VDOC ≥ 0,15 V muss festgelegt werden.
-- **R25** (Vorwiderstand Taster-LED) nach Datenblatt des `VS GQ16F-GN` festlegen. Die Helligkeit hängt von der Akkuspannung ab. Mit grüner LED (Vf ~2 V) ist das unkritisch, mit blauer oder weißer LED nicht.
+- **R25** (Vorwiderstand Taster-LED) nach der LED-Spannung des Tasters (Amazon B09Q8F5JR3) festlegen. Die Helligkeit hängt von der Akkuspannung ab. Mit grüner LED (Vf ~2 V) ist das unkritisch, mit blauer oder weißer LED nicht.
 - **Akkuwechsel:** Der AP9101C gibt nach dem Einlegen einer Zelle oft erst frei, wenn einmal USB angesteckt wurde.
 - **Kein Verpolschutz der Zelle.** Option: P-FET im Pluspfad (+~30 mΩ). Mindestens deutliche +/−-Markierung im Bestückungsdruck und am Gehäuse.
 - **Akkuspannung bei gestecktem USB** nicht messbar (VSYS_ADC zeigt dann VBUS − ~0,4 V).
